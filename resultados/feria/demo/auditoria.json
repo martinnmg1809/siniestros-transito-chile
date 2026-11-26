@@ -1,0 +1,12 @@
+{
+  "fuentes_sha256": {
+    "resultados/feria/comparacion/auditoria.json": "c1a098e00b41b4726f31a0b84e41a6937cbe2e0066e92cb777c2fba96e944d66",
+    "resultados/piloto_feria/20261126T170148122268Z/auditoria.json": "ce47d3b9de4d5388319bca5d412ff31c5c7be5039ff66fb3c043b97b31dca6cd"
+  },
+  "creacion_utc": "2026-11-26T17:12:45.550853+00:00",
+  "codigo_sha256": "45c3995edcbdeeffc6ae38425a504281396ef75ce35b9a3112921baccc099217",
+  "modo": "Archivo HTML autocontenido, sin llamadas de red",
+  "salidas_sha256": {
+    "index.html": "1dcd572e4d201b3359f5251ce715582a20b8283a61dee74234a4b18026b8a90b"
+  }
+}

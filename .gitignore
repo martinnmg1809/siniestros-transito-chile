@@ -47,6 +47,10 @@ resultados/prototipo/*
 # Panel local de emisiones fechadas; no es un servicio operativo.
 resultados/piloto/panel/
 
+# Emisiones de feria con M1; fechadas y de conservación local.
+resultados/piloto_feria/
+resultados/feria/*.zip
+
 # Paquete local de insumos originales para Colab.
 resultados/entrega_final/colab/*.zip
 

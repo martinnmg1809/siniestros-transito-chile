@@ -1,0 +1,58 @@
+{
+  "inicio_utc": "2026-11-26T16:56:07.820161+00:00",
+  "fin_utc": "2026-11-26T17:00:31.953393+00:00",
+  "commit_entrada": "5bc8967de4c8db94b88f75f1712c96ab0989767f",
+  "protocolo": "config/protocolo_feria.md",
+  "grilla_l2": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0
+  ],
+  "ajustes": 16,
+  "anios_validacion": [
+    2022,
+    2023
+  ],
+  "seleccion_modificada": false,
+  "conciliacion_original": "Captura 0,3/3 en ambos folds, rtol=1e-8 atol=1e-10",
+  "fuentes_sha256": {
+    "config/protocolo_feria.md": "65d58f90acb6f1d1bcb58a0cb71dc8fdcd270863e617fe66fae2d717a1c82ecc",
+    "codigo/evaluacion/regularizacion_feria.py": "ad1d9f882ff7ef6d4466796339f62dc957e650be57ca6c04d28fdbca94993d3f",
+    "codigo/datos/datos_modelado.py": "bac2ed4ac520e3e4571cf01d0ad22fad756ed43d99823602046e1de542870df1",
+    "codigo/modelos/modelos_conteo.py": "ea5c4afc196635ef96a02c46223548864bb8c0b4fb5e25c9c9e4ce988820d7d6",
+    "codigo/modelos/modelo.py": "a69db1eebf5583ffee516f4e644713a318fd2ef91f4d77d505ed0759b43fed89",
+    "codigo/evaluacion/evaluacion.py": "235e5c64a39dc1b28b2abd8152dc4c0ddfff30cbd2f8639ca52693ac86df48d7",
+    "data/siniestros/ruta5_2020_2024.csv.gz": "e45041e37af3f0122973c83361bf501b6a0b15e7c14ed064ab03a3db0f15b1ba",
+    "data/cache/clima_ruta5.npz": "6dbd686c70789bb61655f680746d1b969e26268bd2fe0329781960e0cda8ff4c",
+    "data/calendario/feriados.json": "1240f908d840f768d46b5f08ce628b901927fb5596c5d365b0694c7a25087b19",
+    "resultados/modelos/busqueda_temporal.csv": "fe89498fdcb0045a75a51d22fb31ec3c8a8554dc7d37b27c3bda3ba3ca7600f2"
+  },
+  "salidas_sha256": {
+    "convergencia.csv": "d2b433b3ca78d56f676f9ce48c05d405519a35519e2d512fb82cf0ecb80ea19f",
+    "curvas.csv": "40d6b53502fb5e39526eb27e51f6922eff62bdbc6c2f5ffae55cb1c3e0ca9145",
+    "curvas_regularizacion.svg": "2e701400faf81b120ca99bec817352c3d8da485316fa3a6f1c1989f1c163e5b7",
+    "curvas_regularizacion.png": "10596762267ff9c43a1958886d5b3478053126f24cf568fe168b87b247193da8"
+  },
+  "versiones": {
+    "numpy": "2.2.3",
+    "pandas": "2.2.3"
+  },
+  "postproceso_svg": {
+    "fecha_utc": "2026-11-26T17:15:11.800222+00:00",
+    "codigo": "codigo/visualizacion/normalizar_svg_feria.py",
+    "codigo_sha256": "1fa544560c2279a2d3d43b6562f91a7fdefee3b45a769c192ddccc75837e8767",
+    "pasos": [
+      {
+        "archivo": "curvas_regularizacion.svg",
+        "sha256_generado": "00788a70e7aeecd218411b4c112602591939eb467f6ea2527b0a4439314c7dcf",
+        "sha256_normalizado": "2e701400faf81b120ca99bec817352c3d8da485316fa3a6f1c1989f1c163e5b7"
+      }
+    ],
+    "alcance": "Solo espacios finales del XML; CSV, ajustes y fuente del experimento intactos"
+  }
+}

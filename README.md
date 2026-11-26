@@ -20,6 +20,7 @@ constituye exposición por vehículo-km. La evaluación es retrospectiva.
 
 ## Empezar aquí
 
+- [Feria: demo, integración técnica y material para Máximo](docs/feria/README.md).
 - [Notebook final ejecutado](notebooks/EntregaFinal_Proyecto_DS.ipynb) · [versión HTML](notebooks/EntregaFinal_Proyecto_DS.html) · [cómo reproducirlo](notebooks/README.md).
 - [Ejecutarlo en Google Colab](notebooks/COLAB.md): el mismo notebook, con datos y código incorporados.
 - [Estado de la entrega, responsables y pendientes](docs/cierre/00_estado_entrega3.md).
@@ -124,6 +125,22 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
   cambiar el objetivo de conteos. La presentación sigue a cargo de Máximo.
 
 ## Bitácora y colaboración
+
+El **26/11/2026**, por encargo de Diego y con asistencia de Codex, se implementaron
+las tareas técnicas previstas para la feria: calendario revisado hasta el 05/12,
+auditoría separada DGC 2026, 16 ajustes diagnósticos de regularización y comparación
+de M1/Poisson con 12 tramos enteros por ventana. Con esta política la captura de
+2024 es 15,01 % frente a 14,55 %; diferencia +0,46 pp, IC 95 % [-0,11; +1,04],
+sin evidencia concluyente de mejora. Se conserva la selección histórica y el 19 %
+global se identifica como otra política. Se emitió y reprodujo una nueva corrida
+en sombra con ambos modelos congelados, sin observados para evaluar aciertos.
+Se integraron demo sin conexión, cifras, cuatro figuras PNG/SVG, textos y guion
+para Máximo. La [guía de feria](docs/feria/README.md) distingue trabajo comprobado
+y pendientes humanos; [comprobación de integración](resultados/feria/comprobaciones.md).
+Pasaron las **96 pruebas** ampliadas y el cierre con artefactos originales. El ZIP
+se extrajo y comprobó en una carpeta aislada, incluyendo los controles JavaScript.
+Quedan revisión visual en navegador/equipo de feria, respaldo en video y ensayo.
+El notebook y los resultados de la Entrega III se conservan.
 
 El **15/11/2026**, para la versión que recibirá el profesor, se unificó la entrega
 en `notebooks/EntregaFinal_Proyecto_DS.ipynb` y se retiró la copia `_Colab`.

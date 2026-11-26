@@ -19,6 +19,13 @@ Algunos módulos de datos y métricas son bibliotecas, no tareas que deban ejecu
 Los nombres cortos se conservan deliberadamente: los modelos serializados con joblib
 los necesitan al recargarse. El lanzador prepara sus rutas sin modificar los modelos.
 
+Para la feria: `regularizacion_feria` ejecuta el diagnóstico prefijado de l2;
+`evaluacion_feria` compara la política de 12 tramos y exporta M1 para sombra;
+`auditar_fuentes_feria` revisa el anexo 2026 aislado; `piloto_feria` congela ambos
+modelos; `demo_feria` construye el HTML sin conexión; `material_feria` produce
+figuras y textos; `verificar_feria` comprueba la integración sin entrenar.
+[Protocolo, comandos, estados y limitaciones](../docs/feria/README.md).
+
 Para revisar CONASET 2025 antes de incorporarlo: `descargar_revision_conaset`
 conserva una instantánea nacional 2024/2025 comprobada y `explorar_conaset_2025`
 produce el EDA aislado. [Uso, evidencia y condiciones](../docs/eda_conaset_2025.md).

@@ -1,0 +1,62 @@
+{
+  "fecha_utc": "2026-11-26T17:13:44.762040+00:00",
+  "registro_capturas": [
+    {
+      "archivo": "feriados_2026.json",
+      "url": "https://date.nager.at/api/v3/PublicHolidays/2026/CL",
+      "sha256": "dcb2ee3fa963872a0bef95bedd3c169782cb53a556a8ec758deb7c0b98f853b9",
+      "bytes": 3441,
+      "captura_utc": "2026-11-26T17:01:45.955271+00:00",
+      "estado": "descargado"
+    },
+    {
+      "archivo": "publicaciones_dgc.html",
+      "url": "https://concesiones.mop.gob.cl/publicaciones/",
+      "sha256": "c793b09d26a06a1ae7b5ae6144bb614ca169c3d15a96deed7ce1c202c529ae64",
+      "bytes": 227823,
+      "captura_utc": "2026-11-26T17:01:50.166702+00:00",
+      "estado": "descargado"
+    },
+    {
+      "archivo": "anexo_2026_2t.xls",
+      "url": "https://concesiones.mop.gob.cl/uploads/sites/4/2026/09/2026_Anexo_Informe_Trimestral_2T.xls",
+      "sha256": "d88657c894ca2e9f06ceebfb66d1aab7bec2d16b7221e78b53191664e416999d",
+      "bytes": 556032,
+      "captura_utc": "2026-11-26T17:01:56.030085+00:00",
+      "estado": "descargado"
+    },
+    {
+      "archivo": "feriados_gob.html",
+      "url": "https://www.gob.cl/noticias/feriados-2026-revisa-cuantos-habra-y-cuales-son-irrenunciables/",
+      "estado": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "hojas": [
+    "Indice",
+    "Transacciones_Viales",
+    "Transacciones_portico_mes",
+    "TMD y Accidentes - Viales",
+    "Aeropuertos",
+    "Ed_Pública"
+  ],
+  "calendario_sha256": "5cef37dc646c069ae8c4ca5295044c1d2b476a3bc3b38533d6c1fd1651c50007",
+  "cobertura_calendario": [
+    "2026-11-04",
+    "2026-12-05"
+  ],
+  "margen_dias_feriado": 2,
+  "feriado_siguiente": "2026-12-08",
+  "advertencias": [
+    "Columnas futuras 2026 III/IV vacías; totales 0 no acreditan observación",
+    "Notas del anexo advierten cambios de concesión/cobro en determinadas vías",
+    "La fecha incluida en una URL no prueba primera publicación",
+    "Gob.cl devolvió HTTP 403 en descarga directa; no se afirma captura de esa página"
+  ],
+  "integracion_modelos": false,
+  "fuente_original_sha256": "d88657c894ca2e9f06ceebfb66d1aab7bec2d16b7221e78b53191664e416999d",
+  "codigo_sha256": "383437dab4b4390500701ba1279a1a43fc5b369a201fcaae20d7657affb67cd7",
+  "salidas_sha256": {
+    "inventario_fuentes.csv": "bb509e6f941f9aca2c6dbaccde0e714c28f89b9abf064e4d77a53096e233f008",
+    "contratos_dgc_2026_2t.csv": "54341b05667b200d9b3148ccf36d5f6059816a6414a57f7a92c7e969b8ffc364"
+  }
+}

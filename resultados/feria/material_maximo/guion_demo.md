@@ -1,0 +1,21 @@
+# Guion de demostración (aproximadamente 80 segundos)
+
+1. «Imaginemos que podemos priorizar 12 de los 255 tramos durante las próximas
+   12 horas. Esa capacidad representa el 4,71 % de la red analizada.»
+2. Abrir el modo histórico, mantener 12 tramos y mostrar ambos métodos.
+   «M1 mantiene una referencia espacial. Poisson incorpora hora, calendario,
+   lluvia y tendencia. Ambos predicen para toda la ruta; aquí vemos las prioridades.»
+3. «En este ejemplo, ambos cubren 2 de los 5 siniestros. Poisson estima 6,34 en
+   toda la ruta y M1 4,04. El caso permite entender la decisión; no demuestra que
+   Poisson siempre gane. La evaluación anual aparece debajo con su incertidumbre.»
+4. Cambiar brevemente la capacidad y volver a 12. «Esto cambia la selección,
+   sin volver a entrenar ni modificar las predicciones.»
+5. Abrir modo sombra. «Esta emisión archivada se construyó con un pronóstico
+   disponible al emitir, y congeló las dos alternativas. Todavía no contamos con
+   observaciones completas para medir aciertos. La fecha está visible.»
+6. «El siguiente paso es evaluar varias ventanas con registros completos. La
+   herramienta apoya una priorización; todavía no es un sistema operativo validado.»
+
+Antes de la feria: comprobar la demo en el computador que llevarán. Para mostrar
+una emisión más reciente, emitir explícitamente, verificarla y regenerar el HTML.
+Una captura antigua se presenta como archivo, sin llamarla pronóstico vigente.

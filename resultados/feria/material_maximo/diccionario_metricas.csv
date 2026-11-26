@@ -1,0 +1,11 @@
+metrica,papel,definicion,interpretacion
+Captura global al 5 %,Principal: priorización,Siniestros cubiertos / siniestros evaluables,Presupuesto de horas-tramo; empates fraccionarios; no accuracy
+Captura de 12 tramos,Complementaria: política de capacidad,Siniestros en tramos seleccionados / total,"12 enteros por ventana, desempate por km; indefinida sin eventos"
+MAE total de ventana,Principal: escala de conteos,Promedio |observados totales − esperados totales|,Siniestros por ventana civil; no MAE por tramo
+O/E,Principal: escala de conteos,Suma observados / suma esperados,O/E < 1: sobreestimación agregada; no calibración local completa
+Desvianza por hora,Principal: ajuste de conteos,Desvianza Poisson / exposición real tramo-hora,Menor es mejor en población y protocolo comparables
+Accuracy,Auxiliar: y > 0,(TP + TN) / celdas evaluables,El predominio de ceros puede hacerla alta sin detectar siniestros
+Precision,Auxiliar: y > 0,TP / (TP + FP),Proporción de alertas con evento; no es captura de conteos
+Recall,Auxiliar: y > 0,TP / (TP + FN),Fracción de celdas positivas detectadas; no igual a captura de eventos
+F1,Auxiliar: y > 0,2 precision recall / (precision + recall),Umbral fijado en entrenamiento; no criterio de selección científica
+ROC-AUC / AP,Auxiliar: ranking binario,Áreas y precisión promedio según implementación,AP se interpreta junto a prevalencia; población y score explícitos

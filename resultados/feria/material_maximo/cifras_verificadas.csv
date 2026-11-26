@@ -1,0 +1,11 @@
+anio,modelo,metrica,valor,politica,fuente,poblacion
+2024,M1,captura5,0.1489443378119002,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,M1,mae_12h_calendario,1.86130362950461,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,M1,observado_esperado,0.8801220898882784,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,M1,desvianza_por_hora,0.0152575754035504,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,Poisson_clima,captura5,0.1900191938579654,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,Poisson_clima,mae_12h_calendario,1.9703278190618767,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,Poisson_clima,observado_esperado,0.7720233838911257,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,Poisson_clima,desvianza_por_hora,0.0151633113639238,Global 5 % para captura; total ruta/ventana para MAE,resultados/modelos/metricas.csv,255 tramos; 2605 siniestros
+2024,M1,captura_12_tramos,0.145489443378119,12 tramos enteros por ventana civil,resultados/feria/comparacion/politica_12_tramos_2024.csv,732 ventanas; 2605 siniestros
+2024,Poisson_clima,captura_12_tramos,0.1500959692898272,12 tramos enteros por ventana civil,resultados/feria/comparacion/politica_12_tramos_2024.csv,732 ventanas; 2605 siniestros
