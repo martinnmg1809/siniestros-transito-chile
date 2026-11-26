@@ -126,6 +126,15 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **26/11/2026**, por indicación de Diego, la demo de feria presenta predicciones
+y prioridades generadas, y reemplaza la tarjeta «Pendiente» por la cantidad de
+tramos priorizados. La sección visible de conclusiones expresa que no se dispone
+de registros observados completos para medir las emisiones de noviembre; se
+conservan las métricas históricas y las fechas de emisión. **Martín mejorará el
+diseño de la demo** y Máximo preparará póster y presentación con los recursos
+verificados. La [guía de diseño e integración](docs/feria/README.md) indica el
+generador que debe editarse y cómo regenerar la demo y el paquete.
+
 El **26/11/2026**, al iniciar la evaluación observada, se revisaron cortes y campos
 públicos de CONASET y el acceso al portal OS2. No se obtuvo una cohorte completa
 para las emisiones de noviembre; no se calcularon aciertos ni se completaron

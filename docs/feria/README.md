@@ -24,6 +24,7 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 | Vicente: calendario y controles | CSV ampliado 04/11–05/12; contraste Nager CL; pruebas de ventana, fuentes faltantes y margen festivo | Ejecutado; conservar bloqueo cercano al 08/12. No hay posición festiva nueva validada |
 | Vicente: fuentes de tráfico | Anexo DGC 2026 II auditado por separado, 12 contratos Ruta 5 | No se integra: falta exposición horaria por tramo y vehículo-km |
 | Martín: regularización | Grilla de 8 l2, dos folds, 16 convergencias, 32 filas de métricas, curvas y explicación | Ejecutado; no cambia candidata ni usa 2024 para elegir |
+| Martín: diseño de la demo | Encargo de Diego del 26/11; interfaz y recursos técnicos ya disponibles | Martín mejorará presentación visual y usabilidad; conservar fechas, datos y conclusiones |
 | Cristóbal: métricas y comparador | Nueve métricas originales verificadas para ambos modelos; 732 ventanas civiles, 12 tramos, IC semanal y caso de julio | Ejecutado; la mejora con 12 tramos es incierta |
 | Diego: piloto y demo | Emisión M1/Poisson conjunta, reproducción sin red, selector histórico/sombra, capacidad y CSV | Ejecutado técnicamente; falta revisión visual en el equipo de feria y video |
 | Máximo: comunicación | Textos, guion, preguntas, cifras y cuatro figuras PNG/SVG disponibles | Pendientes diseño, logo, rúbrica completa, aprobación y envíos |
@@ -48,6 +49,37 @@ Poisson espera 6,344 y M1 4,043 en toda la ruta. Se usan versiones ajustadas has
 El bootstrap conserva pares de modelos y remuestrea semanas de 14 bloques civiles.
 No incorpora incertidumbre de reajuste. En DST los bloques civiles pueden tener
 11/13 horas reales; el piloto nuevo siempre utiliza 12 horas reales UTC.
+
+## Diseño de la demo: Martín
+
+Por indicación de Diego, la interfaz muestra el trabajo técnico implementado:
+predicciones generadas, prioridades, mapa y evolución horaria. En el modo piloto
+se retiró la tarjeta «Pendiente» y se muestra el número de tramos priorizados.
+La sección visible «Conclusiones y alcance» explica que no disponemos de registros
+observados completos de las ventanas de noviembre y que su desempeño con datos
+nuevos no se ha medido. La ausencia de esos registros es una limitación de datos;
+no debe confundirse con una falla de la interfaz ni con una evaluación realizada.
+
+Martín trabajará sobre `codigo/visualizacion/demo_feria.py`: `PLANTILLA` contiene
+HTML, CSS y JavaScript; `construir()` incorpora las tablas verificadas. La salida
+`resultados/feria/demo/index.html` es generada: editar únicamente esa copia se
+pierde al regenerar y rompe su auditoría. Mantener los modos histórico/piloto,
+la fecha de emisión, los conteos decimales, la distinción de políticas y la
+conclusión sobre observados no disponibles. No modificar modelos para rediseñar.
+
+Después del cambio, desde la raíz:
+
+```bash
+.venv/bin/python proyecto.py demo_feria --sombra resultados/piloto_feria/20261126T170148122268Z
+MPLCONFIGDIR=/tmp/siniestros-matplotlib .venv/bin/python proyecto.py material_feria --actualizar
+.venv/bin/python proyecto.py verificar_feria --sombra resultados/piloto_feria/20261126T170148122268Z
+node tests/test_demo_feria.js resultados/feria/demo/index.html
+```
+
+Estos comandos actualizan el HTML, el paquete de Máximo y sus hashes sin entrenar.
+Revisar además la apariencia en navegador, tamaño de pantalla de feria y uso sin
+conexión. Máximo conserva el diseño del póster, logo y presentación; Martín mejora
+la demo. No se atribuye el rediseño a Martín antes de recibirlo.
 
 ## Fuentes revisadas
 

@@ -25,7 +25,9 @@ const datos=JSON.parse(payload);
 if(datos.casos.length>1){
  el('modo').value='1';el('modo').handlers.change();
  assert.match(el('aviso').textContent,/ARCHIVADA/);
- assert.match(el('stats-poisson').innerHTML,/pendiente|Evaluación con observados/);
+ assert.match(el('stats-poisson').innerHTML,/Tramos priorizados en esta ventana/);
+ assert.doesNotMatch(el('stats-poisson').innerHTML,/pendiente/i);
+ assert.match(html,/no disponemos de registros completos de siniestros observados/i);
  assert.doesNotMatch(el('tabla-poisson').innerHTML,/<th>Observados<\/th>/);
  assert.doesNotMatch(el('stats-poisson').innerHTML,/NaN|undefined|null/);
 }

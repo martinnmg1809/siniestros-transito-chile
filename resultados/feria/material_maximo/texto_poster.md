@@ -38,7 +38,8 @@ se compararon políticas con igual capacidad y se construyó una demo sin conexi
 ### Demostración y límites
 El caso del 12/07/2024 utiliza modelos ajustados hasta 2023 y reanálisis ERA5:
 ambos cubren 2 de 5 siniestros con 12 tramos. Una emisión nueva en sombra congela
-pronóstico ECMWF y prioridades de ambos modelos; sus observaciones siguen pendientes.
+pronóstico ECMWF y prioridades de ambos modelos. No disponemos de registros
+observados completos de esas ventanas para medir su desempeño con datos nuevos.
 2024 ya se exploró y no es prueba completamente independiente. Faltan exposición
 vehicular real, resultados operativos completos y validación de la extrapolación a
 2026. El alcance validado no abarca todas las carreteras del país.

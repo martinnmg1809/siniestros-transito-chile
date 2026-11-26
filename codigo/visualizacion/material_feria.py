@@ -152,7 +152,8 @@ se compararon políticas con igual capacidad y se construyó una demo sin conexi
 ### Demostración y límites
 El caso del 12/07/2024 utiliza modelos ajustados hasta 2023 y reanálisis ERA5:
 ambos cubren 2 de 5 siniestros con 12 tramos. Una emisión nueva en sombra congela
-pronóstico ECMWF y prioridades de ambos modelos; sus observaciones siguen pendientes.
+pronóstico ECMWF y prioridades de ambos modelos. No disponemos de registros
+observados completos de esas ventanas para medir su desempeño con datos nuevos.
 2024 ya se exploró y no es prueba completamente independiente. Faltan exposición
 vehicular real, resultados operativos completos y validación de la extrapolación a
 2026. El alcance validado no abarca todas las carreteras del país.
@@ -248,7 +249,9 @@ tener conexión ni entrenar. La emisión de sombra tiene su fecha visible y cadu
 Mantener encabezado e identidad institucional, color #6D28D9, Mesa 6 e integrantes.
 Según el plan del equipo, póster A0 para impresión el 29/11; póster y logo PNG 2:1
 para carga el 30/11. Cotejar la rúbrica completa y los últimos avisos antes del envío.
-El diseño, logo y archivos de envío quedan a cargo de Máximo.
+Martín mejorará el diseño de la demo desde `codigo/visualizacion/demo_feria.py`,
+conservando datos, fechas y conclusiones sobre los observados no disponibles.
+El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.
 ''')
     demo=a.salida/'demo';demo.mkdir(exist_ok=a.actualizar)
     shutil.copy2(RUTA/'demo/index.html',demo/'index.html')

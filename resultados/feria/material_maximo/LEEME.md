@@ -15,4 +15,6 @@ tener conexión ni entrenar. La emisión de sombra tiene su fecha visible y cadu
 Mantener encabezado e identidad institucional, color #6D28D9, Mesa 6 e integrantes.
 Según el plan del equipo, póster A0 para impresión el 29/11; póster y logo PNG 2:1
 para carga el 30/11. Cotejar la rúbrica completa y los últimos avisos antes del envío.
-El diseño, logo y archivos de envío quedan a cargo de Máximo.
+Martín mejorará el diseño de la demo desde `codigo/visualizacion/demo_feria.py`,
+conservando datos, fechas y conclusiones sobre los observados no disponibles.
+El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.
