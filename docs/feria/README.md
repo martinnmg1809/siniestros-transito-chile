@@ -14,6 +14,8 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
   texto de póster, figuras PNG/SVG, cifras, diccionario, interpretación y guion.
 - [Póster aprobado y guardado en Canva](poster_canva.md): respaldo del contenido,
   vista previa, recursos y exportación para impresión.
+- [Reparto actualizado para Diego, Vicente, Martín y Cristóbal](plan_cierre_equipo.md):
+  tareas restantes, entregables, revisión cruzada y fechas hasta la feria.
 - [Protocolo prefijado](../../config/protocolo_feria.md).
 - [Plan del equipo para la feria](../planificacion/Plan_feria_Grupo3_2026.pdf).
 - [Comprobación de integración](../../resultados/feria/comprobaciones.md).

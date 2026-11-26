@@ -127,6 +127,14 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **26/11/2026** se actualizó el [reparto de cierre para los cuatro integrantes
+técnicos](docs/feria/plan_cierre_equipo.md), con PDF para compartir. Diego coordina
+integración, pruebas reales y respaldo; Vicente, datos y comprensión de uso;
+Martín, diseño de la demo; Cristóbal, cifras y defensa técnica. Máximo conserva
+póster y presentación. Se propone cierre técnico el 28/11, antes del envío del
+póster el 29/11. Las tareas se registran como pendientes, sin reentrenar ni cambiar
+la selección científica; la evaluación prospectiva depende de observados completos.
+
 El **26/11/2026**, por encargo de Diego, se preparó el póster con la plantilla
 oficial de Canva y la rúbrica completa de feria. Diego aprobó la vista previa y
 el diseño quedó guardado y editable; se comprobó que sus textos y elementos
