@@ -21,6 +21,7 @@ constituye exposición por vehículo-km. La evaluación es retrospectiva.
 ## Empezar aquí
 
 - [Feria: demo, integración técnica y material para Máximo](docs/feria/README.md).
+- [Póster aprobado en Canva: respaldo y guía de exportación](docs/feria/poster_canva.md).
 - [Notebook final ejecutado](notebooks/EntregaFinal_Proyecto_DS.ipynb) · [versión HTML](notebooks/EntregaFinal_Proyecto_DS.html) · [cómo reproducirlo](notebooks/README.md).
 - [Ejecutarlo en Google Colab](notebooks/COLAB.md): el mismo notebook, con datos y código incorporados.
 - [Estado de la entrega, responsables y pendientes](docs/cierre/00_estado_entrega3.md).
@@ -125,6 +126,16 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
   cambiar el objetivo de conteos. La presentación sigue a cargo de Máximo.
 
 ## Bitácora y colaboración
+
+El **26/11/2026**, por encargo de Diego, se preparó el póster con la plantilla
+oficial de Canva y la rúbrica completa de feria. Diego aprobó la vista previa y
+el diseño quedó guardado y editable; se comprobó que sus textos y elementos
+coinciden con el borrador aprobado. Conserva identidad institucional, los cinco
+correos, la distinción entre captura global y 12 tramos, y las limitaciones del
+piloto. El logo del proyecto se dejó en blanco por su indicación. Se versionan
+texto, gráfico, QR, vista previa y hashes, sin reentrenar ni cambiar resultados.
+La [guía del póster](docs/feria/poster_canva.md) deja a Máximo la edición posterior,
+exportación del PDF para impresión y envío; todavía no se exportó ni envió ese PDF.
 
 El **26/11/2026**, por indicación de Diego, la demo de feria presenta predicciones
 y prioridades generadas, y reemplaza la tarjeta «Pendiente» por la cantidad de

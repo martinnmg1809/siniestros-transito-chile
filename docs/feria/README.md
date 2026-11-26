@@ -12,6 +12,8 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
   prioridades; conserva predicciones fijas. El modo sombra es una emisión archivada.
 - [Material técnico para Máximo](../../resultados/feria/material_maximo/LEEME.md):
   texto de póster, figuras PNG/SVG, cifras, diccionario, interpretación y guion.
+- [Póster aprobado y guardado en Canva](poster_canva.md): respaldo del contenido,
+  vista previa, recursos y exportación para impresión.
 - [Protocolo prefijado](../../config/protocolo_feria.md).
 - [Plan del equipo para la feria](../planificacion/Plan_feria_Grupo3_2026.pdf).
 - [Comprobación de integración](../../resultados/feria/comprobaciones.md).
@@ -27,7 +29,7 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 | Martín: diseño de la demo | Encargo de Diego del 26/11; interfaz y recursos técnicos ya disponibles | Martín mejorará presentación visual y usabilidad; conservar fechas, datos y conclusiones |
 | Cristóbal: métricas y comparador | Nueve métricas originales verificadas para ambos modelos; 732 ventanas civiles, 12 tramos, IC semanal y caso de julio | Ejecutado; la mejora con 12 tramos es incierta |
 | Diego: piloto y demo | Emisión M1/Poisson conjunta, reproducción sin red, selector histórico/sombra, capacidad y CSV | Ejecutado técnicamente; falta revisión visual en el equipo de feria y video |
-| Máximo: comunicación | Textos, guion, preguntas, cifras y cuatro figuras PNG/SVG disponibles | Pendientes diseño, logo, rúbrica completa, aprobación y envíos |
+| Máximo: comunicación | Material técnico disponible; póster en plantilla oficial de Canva aprobado por Diego y guardado; rúbrica completa revisada | Continuar edición si hace falta, exportar y revisar PDF, enviar y ensayar; logo en blanco por indicación de Diego |
 
 ## Qué muestran los nuevos resultados
 

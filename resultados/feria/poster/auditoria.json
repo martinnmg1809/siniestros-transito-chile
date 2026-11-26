@@ -1,0 +1,105 @@
+{
+  "estado": "aprobado_y_guardado",
+  "fecha": "2026-11-26",
+  "canva_design_id": "DAHcCV2MjaY",
+  "paginas": 1,
+  "palabras_editables": 281,
+  "correos_institucionales": 5,
+  "comprobaciones": {
+    "textos_guardados_iguales_al_borrador_aprobado": true,
+    "estructura_guardada_igual_al_borrador_aprobado": true,
+    "identidad_institucional_conservada": true
+  },
+  "exportacion_pdf": "No realizada; descargar desde Canva",
+  "vista_previa": "Borrador aprobado revisado visualmente; no es PDF de impresión",
+  "logo_proyecto": "En blanco por instrucción de Diego",
+  "formato": {
+    "canva_cm": [
+      59.4,
+      84.1
+    ],
+    "impresion_cm": [
+      84.1,
+      118.9
+    ],
+    "color_asignatura": "#6D28D9"
+  },
+  "fuentes_locales": [
+    {
+      "archivo": "Guia_poster_para_grupos.pdf",
+      "bytes": 431267,
+      "sha256": "6547e8a6a826944352fa0fde115241c1013abfeeaf39e615fc12100bf6cc1018"
+    },
+    {
+      "archivo": "Data Science/Data Science/Póster/Poster_Data_Science_Canva_A1.pptx",
+      "bytes": 109272,
+      "sha256": "c6b277139766f7d4cc045291c2844b79fd37702f46112880c5292188ab3c3bd4"
+    },
+    {
+      "archivo": "Data Science/Data Science/Póster/Poster_Data_Science_Referencia.pdf",
+      "bytes": 298399,
+      "sha256": "aaad1f5337f925920a50ee5f7e4dbc517984dc23c876adbeb49b4c24cb0fcb1b"
+    },
+    {
+      "archivo": "Data Science/Data Science/Rúbrica/Rubrica_Data_Science.pdf",
+      "bytes": 155647,
+      "sha256": "657dac158c550d79ad3488c4baef9e9a2472aa0c3e2bcf2eaae0a6ab610202c8"
+    }
+  ],
+  "evidencia_csv": [
+    {
+      "archivo": "siniestros-transito-chile/resultados/modelos/metricas.csv",
+      "bytes": 22416,
+      "sha256": "a00a2e20e833c8869dcff2e73634918db2846e6db89a57484c09be6d1d154e07"
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/modelos/bootstrap.csv",
+      "bytes": 9575,
+      "sha256": "189f690468eb4917e9c1d9831c39c630045642902249ef5872db60c17d51a83d"
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/comparacion/politica_12_tramos_2024.csv",
+      "bytes": 410,
+      "sha256": "2f28cc355216bb6026c639b205389dff700e153e33965bbe9a5746687eb43cf6"
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/comparacion/ic_politica_12.csv",
+      "bytes": 165,
+      "sha256": "af8727e4656ebd5f542edd4b68235fa6f3e3b63e6e88531d00e5db41c000a87f"
+    }
+  ],
+  "recursos": [
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/poster/comparacion_poster.png",
+      "bytes": 164421,
+      "sha256": "28e269b55498358bc41e31a86071360e37dc2e7505d982a6e729a3c59285e2f6",
+      "dimensiones_px": [
+        3420,
+        1470
+      ]
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/poster/contenido_poster.md",
+      "bytes": 2267,
+      "sha256": "8fb813fd2eb607216c3c6cf6544666973810f516607b044e3d6681da0fae79d6"
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/poster/qr_repositorio.png",
+      "bytes": 5155,
+      "sha256": "c10781c94f7eb0efe71cc2e2e8327524f4246e21433e9aa381c08ecc0c986389",
+      "dimensiones_px": [
+        820,
+        820
+      ]
+    },
+    {
+      "archivo": "siniestros-transito-chile/resultados/feria/poster/vista_previa_aprobada.png",
+      "bytes": 81384,
+      "sha256": "ac489b98e8962168bb3e6213cf0f923a13727c9a6baedd230cf27271465cf1c9",
+      "dimensiones_px": [
+        424,
+        600
+      ]
+    }
+  ]
+}
