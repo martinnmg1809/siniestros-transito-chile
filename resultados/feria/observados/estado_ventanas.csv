@@ -1,0 +1,3 @@
+emision,revision_utc,inicio_local,fin_local,ventana_terminada,observados_completos_disponibles,metricas_observadas_calculadas,motivo,m1_congelado_en_emision
+20261114T213641650756Z,2026-11-26T17:28:56.886932+00:00,2026-11-14T19:00:00-03:00,2026-11-15T07:00:00-03:00,True,False,False,Falta fuente completa revisada y conciliada,False
+20261126T170148122268Z,2026-11-26T17:28:56.886932+00:00,2026-11-26T15:00:00-03:00,2026-11-27T03:00:00-03:00,False,False,False,Falta fuente completa revisada y conciliada,True

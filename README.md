@@ -126,6 +126,17 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **26/11/2026**, al iniciar la evaluación observada, se revisaron cortes y campos
+públicos de CONASET y el acceso al portal OS2. No se obtuvo una cohorte completa
+para las emisiones de noviembre; no se calcularon aciertos ni se completaron
+faltantes con cero. Se prepararon plantillas y un evaluador que exige ventana
+terminada, cobertura revisada, evidencia, hashes, IDs, ubicación y zona horaria.
+Sus pruebas usan casos sintéticos explícitos, separados de la evidencia real.
+Pasaron las **105 pruebas** y se comprobó que una cohorte no admitida termina sin
+crear métricas. Ambas emisiones se reprodujeron al preparar sus plantillas.
+La [revisión de fuentes y procedimiento](docs/feria/evaluacion_observada.md) explica
+el bloqueo de datos y los pasos de admisión. La evaluación prospectiva sigue pendiente.
+
 El **26/11/2026**, por encargo de Diego y con asistencia de Codex, se implementaron
 las tareas técnicas previstas para la feria: calendario revisado hasta el 05/12,
 auditoría separada DGC 2026, 16 ajustes diagnósticos de regularización y comparación

@@ -26,6 +26,11 @@ modelos; `demo_feria` construye el HTML sin conexión; `material_feria` produce
 figuras y textos; `verificar_feria` comprueba la integración sin entrenar.
 [Protocolo, comandos, estados y limitaciones](../docs/feria/README.md).
 
+`auditar_observados_publicos` registra cortes y campos de capas oficiales sin
+descargar bases completas. `evaluar_piloto_observado preparar` genera una cohorte
+pendiente; `evaluar` solo calcula resultados tras admitir observaciones completas
+y revisar la emisión congelada. [Uso y bloqueo actual](../docs/feria/evaluacion_observada.md).
+
 Para revisar CONASET 2025 antes de incorporarlo: `descargar_revision_conaset`
 conserva una instantánea nacional 2024/2025 comprobada y `explorar_conaset_2025`
 produce el EDA aislado. [Uso, evidencia y condiciones](../docs/eda_conaset_2025.md).

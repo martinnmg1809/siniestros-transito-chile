@@ -1,0 +1,61 @@
+{
+  "captura_utc": "2026-11-26T17:30:35.804832+00:00",
+  "carpeta_fuentes": "data/fuentes/observados/revision_20261126_final",
+  "consultas": [
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Reporte_diario_2026/FeatureServer/0?f=json",
+      "archivo": "Reporte_diario_2026_metadata.json",
+      "sha256": "074e65dd1987d6a708467b71c64ae4f1fbc6567eb140bb95957406a22b3d95c9"
+    },
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Reporte_diario_2026/FeatureServer/0/query?f=json&where=1%3D1&returnGeometry=false&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22Fecha%22%2C+%22outStatisticFieldName%22%3A+%22registros%22%7D%2C+%7B%22statisticType%22%3A+%22min%22%2C+%22onStatisticField%22%3A+%22Fecha%22%2C+%22outStatisticFieldName%22%3A+%22desde%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22Fecha%22%2C+%22outStatisticFieldName%22%3A+%22hasta%22%7D%5D",
+      "archivo": "Reporte_diario_2026_corte.json",
+      "sha256": "6f944bac080cb1933bf42ed4c0186652e7f0476e748ee2ab9dbfe8299e5f6344"
+    },
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Reporte_mensual_siniestros/FeatureServer/0?f=json",
+      "archivo": "Reporte_mensual_siniestros_metadata.json",
+      "sha256": "76fbe617d3dd28fa136d45e5e141eeea879fe5c9b5c6247df0e6d3579675c0e3"
+    },
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Reporte_mensual_siniestros/FeatureServer/0/query?f=json&where=1%3D1&returnGeometry=false&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22registros%22%7D%2C+%7B%22statisticType%22%3A+%22min%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22desde%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22hasta%22%7D%5D",
+      "archivo": "Reporte_mensual_siniestros_corte.json",
+      "sha256": "5dde20027b3c12e8dbeb7cb091bfa3ea6a162d14ce782785bfcb3e79fcc4ed7f"
+    },
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Base_SINIESTROS_2020_2025/FeatureServer/0?f=json",
+      "archivo": "Base_SINIESTROS_2020_2025_metadata.json",
+      "sha256": "a4afe8d11067366d55ca4cefd0ce8bb8d2f54169512b2a853297ab3a7e5e841c"
+    },
+    {
+      "url": "https://services3.arcgis.com/vaJl1B5HEzZj7154/arcgis/rest/services/Base_SINIESTROS_2020_2025/FeatureServer/0/query?f=json&where=A%C3%91O%3D2026&returnGeometry=false&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22registros%22%7D%2C+%7B%22statisticType%22%3A+%22min%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22desde%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22FECHA%22%2C+%22outStatisticFieldName%22%3A+%22hasta%22%7D%5D",
+      "archivo": "Base_SINIESTROS_2020_2025_corte.json",
+      "sha256": "fa2b354745f43d9361ffedd4da7bbe2e31d1e1fa80a1efd2912e8dd3b97b486b"
+    }
+  ],
+  "acceso_os2": [
+    {
+      "url": "https://www.carabineros.cl/transparencia/tproactiva/rpro_os2.html",
+      "estado": "HTTP Error 404: Not Found",
+      "alcance": "Sin acceso comprobado; no se infiere ausencia de datos"
+    },
+    {
+      "url": "https://www.carabineros.cl/transparencia/tproactiva/os2/os2_acc_2026_08.xlsx",
+      "estado": "HTTP Error 404: Not Found",
+      "alcance": "Sin acceso comprobado; no se infiere ausencia de datos"
+    },
+    {
+      "url": "https://www.carabineros.cl/transparencia/tproactiva/os2/os2_acc_2026_10.xlsx",
+      "estado": "HTTP Error 404: Not Found",
+      "alcance": "Sin acceso comprobado; no se infiere ausencia de datos"
+    },
+    {
+      "url": "https://www.carabineros.cl/transparencia/tproactiva/os2/os2_acc_2026_11.xlsx",
+      "estado": "HTTP Error 404: Not Found",
+      "alcance": "Sin acceso comprobado; no se infiere ausencia de datos"
+    }
+  ],
+  "decision": "Las consultas no acreditan una cohorte completa; no calcular métricas sin admisión y revisión de observados",
+  "codigo_sha256": "0e6df4f71bcc15eb4b31c4f5139c358662cb4781a6621471ac5d801c9d20c04a",
+  "csv_sha256": "b9f83a316223d4448c47320805417b8cfe1d961a53e4abe18b11525ba7bf0214"
+}

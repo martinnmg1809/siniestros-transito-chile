@@ -15,6 +15,7 @@ aprobado estas nuevas tareas. La presentaci처n y el p처ster siguen a cargo de M�
 - [Protocolo prefijado](../../config/protocolo_feria.md).
 - [Plan del equipo para la feria](../planificacion/Plan_feria_Grupo3_2026.pdf).
 - [Comprobaci처n de integraci처n](../../resultados/feria/comprobaciones.md).
+- [Evaluaci처n con observados: fuentes revisadas, controles y bloqueo actual](evaluacion_observada.md).
 
 ## Cierre por tarea prevista
 
