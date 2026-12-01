@@ -7,9 +7,10 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 
 ## Acceso rápido
 
-- [Demo sin conexión](../../resultados/feria/demo/index.html): abrir el archivo en
-  un navegador. No requiere instalar Python. Permite cambiar capacidad y exportar
-  prioridades; conserva predicciones fijas. El modo sombra es una emisión archivada.
+- [Piloto actual y archivos](../../resultados/feria/demo/index.html): abre en Hoy,
+  consulta lluvia por internet y recalcula una ventana futura de 12 horas. Permite
+  elegir fecha y hora. Los casos histórico y archivado funcionan sin conexión.
+  [Uso, fuentes, calendario y límites](piloto_actual.md).
 - [Material técnico para Máximo](../../resultados/feria/material_maximo/LEEME.md):
   texto de póster, figuras PNG/SVG, cifras, diccionario, interpretación y guion.
 - [Póster aprobado y guardado en Canva](poster_canva.md): respaldo del contenido,
@@ -140,8 +141,9 @@ el instante actual; no permite simular un pronóstico emitido retrospectivamente
 ```
 
 Las capturas y emisiones permanecen locales y fechadas. Para inspeccionar una
-emisión nueva, abrir la demo recién creada; la demo versionada conserva la emisión
-del 26/11 y su fecha visible. Una ventana vencida no se anuncia como alerta vigente.
+emisión nueva, abrir la demo recién creada; el modo archivado conserva la emisión
+del 26/11 y su fecha visible. Desde el 01/12 también existe la vista Hoy, que
+consulta pronósticos y usa el motor portátil en el navegador; ver `piloto_actual.md`. Una ventana vencida no se anuncia como alerta vigente.
 
 La demo explica además un límite estructural de la candidata: al ser aditiva en
 el logaritmo y carecer de interacciones, hora/calendario comunes modifican el nivel

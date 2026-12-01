@@ -1,13 +1,13 @@
 {
-  "creacion_utc": "2026-11-26T17:41:08.537732+00:00",
-  "codigo_sha256": "2d724cc46e4b66beef6b80e428b1cf37eaa88c2a3c2ebe33ad0c7181339050fb",
+  "creacion_utc": "2026-12-01T18:48:56.915771+00:00",
+  "codigo_sha256": "8c7e9e3793cf0dcab562b212a0413a30acc3a138e5a788500803982a88893653",
   "fuentes_sha256": {
     "resultados/feria/comparacion/auditoria.json": "c1a098e00b41b4726f31a0b84e41a6937cbe2e0066e92cb777c2fba96e944d66",
     "resultados/feria/regularizacion/auditoria.json": "38ef9423454abf2117580f150d08d275fa67d0280db600e786db2b205f81772b",
-    "resultados/feria/demo/auditoria.json": "3e0d6246aaf3e99464050323c591346dcdd2a6b91f188f8424ca825bde32ad2f",
+    "resultados/feria/demo/auditoria.json": "1438abc876b8c633fa27bfc7e6542eb8d89a8d02e406fb6a3ee0cbcdb7d51c10",
     "resultados/modelos/metricas.csv": "a00a2e20e833c8869dcff2e73634918db2846e6db89a57484c09be6d1d154e07",
     "resultados/modelos/bootstrap.csv": "189f690468eb4917e9c1d9831c39c630045642902249ef5872db60c17d51a83d"
   },
-  "manifiesto_sha256": "b3772bd03ef679d52d598dcc89a01aa794134f36a28317074057e5c433446720",
+  "manifiesto_sha256": "9526a2b575f984ff8c25d8ed3f81f0147eef5f8fd6b3a40d3ac8e2c5a9a25e45",
   "estado": "Material técnico preparado; diseño y aprobación de póster pendientes"
 }

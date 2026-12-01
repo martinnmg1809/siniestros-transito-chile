@@ -127,6 +127,18 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **01/12/2026**, a solicitud de Diego, la demo incorpora **Hoy**, selector de
+fecha/hora y consulta de lluvia cada 30 minutos mientras está abierta. El mismo
+modelo portátil recalcula conteos y prioridades; los archivos conservan sus fechas.
+La nueva vista usa ECMWF IFS HRES 9 km: la consulta de IFS 0,25° produjo lluvia
+negativa y se rechazó sin imputar. El calendario conserva la cobertura hasta el
+05/12 y los bloqueos festivos. Se añadió respaldo JSON y pruebas de equivalencia
+con Python, fallos de fuentes y UTC/DST. Una captura real coincide a tolerancia
+1e-12; pasaron las 106 pruebas y la comprobación del paquete. No se entrenó ni se afirmó desempeño observado. [Uso y comprobaciones del
+piloto actual](docs/feria/piloto_actual.md); revisión visual pendiente por falta de
+acceso al navegador en esta ejecución.
+
+
 El **26/11/2026** se actualizó el [reparto de cierre para los cuatro integrantes
 técnicos](docs/feria/plan_cierre_equipo.md), con PDF para compartir. Diego coordina
 integración, pruebas reales y respaldo; Vicente, datos y comprensión de uso;

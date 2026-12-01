@@ -243,8 +243,12 @@ al feedback. Los PNG son de alta resolución y los SVG son vectoriales.
 separa evaluación de conteos y diagnóstico binario. Las cifras se recalculan desde
 las tablas; la revisión gráfica y aprobación final del póster corresponden al equipo.
 
-Abrir `demo/index.html` del paquete en un navegador. No requiere instalar Python,
-tener conexión ni entrenar. La emisión de sombra tiene su fecha visible y caduca.
+Abrir `demo/index.html` del paquete en un navegador. No requiere instalar Python
+ni entrenar. La vista Hoy consulta lluvia por internet y recalcula las próximas
+12 horas; los casos histórico y archivado funcionan sin conexión. La fuente nueva
+es ECMWF IFS HRES 9 km; no cambia las emisiones originales ni demuestra aciertos.
+El calendario revisado llega al 05/12/2026. Ver `docs/feria/piloto_actual.md` en el
+repositorio para alcance, actualización y respaldo JSON.
 
 Mantener encabezado e identidad institucional, color #6D28D9, Mesa 6 e integrantes.
 Según el plan del equipo, póster A0 para impresión el 29/11; póster y logo PNG 2:1

@@ -22,7 +22,7 @@ los necesitan al recargarse. El lanzador prepara sus rutas sin modificar los mod
 Para la feria: `regularizacion_feria` ejecuta el diagnóstico prefijado de l2;
 `evaluacion_feria` compara la política de 12 tramos y exporta M1 para sombra;
 `auditar_fuentes_feria` revisa el anexo 2026 aislado; `piloto_feria` congela ambos
-modelos; `demo_feria` construye el HTML sin conexión; `material_feria` produce
+modelos; `demo_feria` construye el HTML con vista actual por red y archivos sin conexión; `material_feria` produce
 figuras y textos; `verificar_feria` comprueba la integración sin entrenar.
 [Protocolo, comandos, estados y limitaciones](../docs/feria/README.md).
 
