@@ -20,7 +20,7 @@ const FaroLive = (() => {
       const p=local(t);return p.fecha===fecha && p.hora===Number(hora);
     });
     if(candidatos.length!==1) throw Error('Hora inexistente o repetida por cambio de horario. Usa Próximas 12 horas.');
-    if(candidatos[0]<siguiente) throw Error('Elige una hora futura. Para el pasado, usa una emisión archivada.');
+    if(candidatos[0]<siguiente) throw Error('Elige una hora futura. El caso histórico permite explorar una fecha pasada.');
     return Array.from({length:12},(_,i)=>candidatos[0]+i*HORA);
   }
   function validarCaptura(c,ahora,maxMin) {

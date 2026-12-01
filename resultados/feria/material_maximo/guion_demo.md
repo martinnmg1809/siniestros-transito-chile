@@ -10,9 +10,9 @@
    Poisson siempre gane. La evaluación anual aparece debajo con su incertidumbre.»
 4. Cambiar brevemente la capacidad y volver a 12. «Esto cambia la selección,
    sin volver a entrenar ni modificar las predicciones.»
-5. Abrir modo sombra. «Esta emisión archivada se construyó con un pronóstico
-   disponible al emitir, y congeló las dos alternativas. Todavía no contamos con
-   observaciones completas para medir aciertos. La fecha está visible.»
+5. Volver a Hoy. «Esta vista consulta la lluvia pronosticada y recalcula las
+   próximas 12 horas con el mismo modelo. La fecha y la descarga están visibles.
+   Podemos guardar la emisión; aún faltan registros completos para medir aciertos.»
 6. «El siguiente paso es evaluar varias ventanas con registros completos. La
    herramienta apoya una priorización; todavía no es un sistema operativo validado.»
 

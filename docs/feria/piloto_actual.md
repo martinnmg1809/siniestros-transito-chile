@@ -2,8 +2,10 @@
 
 Por solicitud de Diego del 01/12/2026, la demo abre en **Hoy**, calcula una ventana
 de 12 horas reales desde la próxima hora completa y permite elegir fecha y hora.
-La zona es `America/Santiago`, aunque el visitante esté en otro país. Los modos
-histórico y emisión archivada conservan sus tablas originales y funcionan sin red.
+La zona es `America/Santiago`, aunque el visitante esté en otro país. El caso
+histórico conserva sus tablas originales y funciona sin red. Por solicitud de Diego,
+la opción «Piloto · emisión registrada» se retiró del selector; sus capturas y
+emisiones originales permanecen conservadas como respaldo fuera de la interfaz.
 
 ## Uso
 
@@ -66,8 +68,8 @@ calendario requiere una revisión explícita del equipo; no se extrapola como «
 Se conserva solo la última descarga en el almacenamiento local del navegador,
 identificada con el hash del modelo. Puede reutilizarse hasta 120 minutos, con
 fecha visible. Una falla de red se informa y no se presenta como actualización
-exitosa. Si la captura vence, se retiran las estimaciones actuales. Los archivos
-siguen disponibles, con sus fechas; nunca se presentan como datos de hoy.
+exitosa. Si la captura vence, se retiran las estimaciones actuales. El caso histórico
+sigue disponible, con su fecha; nunca se presenta como datos de hoy.
 
 Los JSON descargados son un respaldo del navegador, separado de las emisiones
 auditadas por el CLI `piloto_feria`. No se admiten automáticamente como evidencia
@@ -89,7 +91,7 @@ La generación permanece en `demo_feria.py`, con motor `piloto_vivo.js` e interf
 `piloto_vivo_ui.js`. Regenerar HTML y material conserva auditorías y paquete:
 
 ```bash
-.venv/bin/python proyecto.py demo_feria --sombra resultados/piloto_feria/20261126T170148122268Z
+.venv/bin/python proyecto.py demo_feria
 MPLCONFIGDIR=/tmp/siniestros-matplotlib .venv/bin/python proyecto.py material_feria --actualizar
 .venv/bin/python proyecto.py verificar_feria
 ```

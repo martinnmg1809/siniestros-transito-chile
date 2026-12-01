@@ -1,19 +1,18 @@
 {
   "fuentes_sha256": {
     "resultados/feria/comparacion/auditoria.json": "c1a098e00b41b4726f31a0b84e41a6937cbe2e0066e92cb777c2fba96e944d66",
-    "resultados/piloto_feria/20261126T170148122268Z/auditoria.json": "ce47d3b9de4d5388319bca5d412ff31c5c7be5039ff66fb3c043b97b31dca6cd",
     "config/piloto_12h.json": "ab5bab2e8f7ff00aa0a236c04e0e3471e94d4bdb61dd338131eb919c3ec5c829",
     "resultados/piloto/modelo_poisson.json": "8900b0f92dfd8795ae27de0ad9769dbd918fbc9e656f4cd8d114b31817a294f2",
     "resultados/modelos/referencia_limpia.csv": "4983bdfd7571a7871ef966f8c5648d9c7b70391bc3c6d3ed70ba1eee75c864de",
     "config/calendario_piloto.csv": "5cef37dc646c069ae8c4ca5295044c1d2b476a3bc3b38533d6c1fd1651c50007",
     "resultados/feria/comparacion/m1_reajustado2020_2024.csv": "bcecc906f5764d40497f6f6f4496738a450d056f25f69f6b6f62290cd8abd060",
-    "codigo/visualizacion/piloto_vivo.js": "d526a8302305062669f2d96e7849135456572305143c2163ccfa51e4ab5a0622",
+    "codigo/visualizacion/piloto_vivo.js": "97103682e6a8fc0f8b3203788a5d81e1cf1706d09c894b1dc0e87f6019da8955",
     "codigo/visualizacion/piloto_vivo_ui.js": "38218aa25421da26ff72cdd2e06b4784c7cf9a70ff8932e22a70a9a75f0765a7"
   },
-  "creacion_utc": "2026-12-01T18:51:11.368218+00:00",
-  "codigo_sha256": "09e8e572b590444bfff7efc3fb587bd1cc232f646a556434685ea4f8a6459565",
-  "modo": "HTML autocontenido; consulta Open-Meteo y Nager en modo actual; archivos sin red",
+  "creacion_utc": "2026-12-01T18:55:59.373271+00:00",
+  "codigo_sha256": "88d83888738e8fe2985485362d41defecc4711639a533070daad9f06c4f8cf18",
+  "modo": "HTML autocontenido; consulta Open-Meteo y Nager en modo actual; caso histórico sin red",
   "salidas_sha256": {
-    "index.html": "88ae86c21e6e6a7c8f62f7b4956137c78d003387752b4cd86ebe4ce7668b991f"
+    "index.html": "0f876c5f5481640bb4ded1cb7287940ac4a1f91d3cb4233a42291bad2f47d678"
   }
 }

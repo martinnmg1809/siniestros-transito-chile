@@ -26,15 +26,10 @@ assert.equal(el('n').textContent,20);
 assert.equal((el('tabla-poisson').innerHTML.match(/<tr>/g)||[]).length,21);
 el('reiniciar').onclick();assert.equal(el('n').textContent,12);
 const datos=JSON.parse(payload);
-if(datos.casos.length>1){
- el('modo').value='1';el('modo').handlers.change();
- assert.match(el('aviso').textContent,/ARCHIVADA/);
- assert.match(el('stats-poisson').innerHTML,/Tramos priorizados en esta ventana/);
- assert.doesNotMatch(el('stats-poisson').innerHTML,/pendiente/i);
- assert.match(html,/no disponemos de registros completos de siniestros observados/i);
- assert.doesNotMatch(el('tabla-poisson').innerHTML,/<th>Observados<\/th>/);
- assert.doesNotMatch(el('stats-poisson').innerHTML,/NaN|undefined|null/);
-}
+assert.equal(datos.casos.length,1);
+assert.equal(datos.casos[0].tipo,'historico');
+assert.doesNotMatch(html,/Piloto · emisión registrada/);
+assert.match(html,/no disponemos de registros completos de siniestros observados/i);
 el('exportar').onclick();assert.equal(blobs.length,1);
 blobs[0].text().then(csv=>{assert.equal(csv.trim().split('\n').length,25);assert.match(csv,/poisson/);console.log('Demo: modos, capacidad, reinicio, 255 puntos, cifras, observados y CSV correctos; sin navegador.');});
 // Recorrido de la interfaz viva con fuentes sintéticas explícitas, sin red.
@@ -50,6 +45,8 @@ for(let i=0;i<DATA.vivo.celdas.length;i+=10){
 capturaViva.registros.push({tipo:'feriados',anio:2026,inicio:sello,fin:sello,datos:[{countryCode:'CL',date:'2026-12-08'}]});
 $('dia').value='2026-12-02';$('hora').value='ahora';$('modo').value='actual';verModo();`,context);
 assert.match(el('aviso').textContent,/ACTUALIZADO/);
+assert.doesNotMatch(el('tabla-poisson').innerHTML,/<th>Observados<\/th>/);
+assert.doesNotMatch(el('stats-poisson').innerHTML,/NaN|undefined|null/);
 assert.match(el('tabla-poisson').innerHTML,/Lluvia 12 h/);
 assert.equal((el('mapa-poisson').innerHTML.match(/<circle /g)||[]).length,255);
 assert.equal(el('descargar-emision').disabled,false);

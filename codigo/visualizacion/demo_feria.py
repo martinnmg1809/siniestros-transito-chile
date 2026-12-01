@@ -1,11 +1,10 @@
-"""Demo autocontenida: pronóstico actual por red y emisiones archivadas sin conexión."""
+"""Demo autocontenida: pronóstico actual por red y caso histórico sin conexión."""
 import argparse
 import json
 from pathlib import Path
 
 import pandas as pd
 from insumos_piloto import sha256
-from piloto_feria import reproducir
 from piloto_feria import cargar_m1
 from piloto_12h import referencia, celdas_referencia
 from modelo_piloto import cargar
@@ -22,7 +21,7 @@ def verificar_comparacion(carpeta):
     return a
 
 
-def construir(comparacion,salida,sombra=None):
+def construir(comparacion,salida):
     a=verificar_comparacion(comparacion)
     t=pd.read_csv(comparacion/'caso_historico.csv')
     historico=dict(nombre='Histórico · 12 julio 2024',tipo='historico',
@@ -33,17 +32,6 @@ def construir(comparacion,salida,sombra=None):
                    horas=pd.read_csv(comparacion/'horas_historicas.csv').to_dict(orient='records'))
     casos=[historico]
     fuentes={str(comparacion/'auditoria.json'):sha256(comparacion/'auditoria.json')}
-    if sombra is not None:
-        s=reproducir(sombra)
-        t=pd.read_csv(sombra/'plan_tramos.csv').rename(columns={'esperados_12h':'esperados_poisson'})
-        t['observados']=None
-        h=pd.read_csv(sombra/'por_hora.csv').rename(columns={'esperados':'esperados_poisson','inicio_local':'inicio_local'})
-        h['observados']=None
-        casos.append(dict(nombre='Piloto · emisión registrada',tipo='sombra',inicio=s['inicio_local'],
-                          fin=s['fin_local'],emision=s['emision_utc'],clima='ECMWF IFS vía Open-Meteo: pronóstico capturado antes de emitir',
-                          ajuste='2020–2024',fuente='Predicciones generadas con pronóstico meteorológico capturado antes de la emisión; fecha y horizonte registrados',
-                          tramos=t.to_dict(orient='records'),horas=h.to_dict(orient='records')))
-        fuentes[str(sombra/'auditoria.json')]=sha256(sombra/'auditoria.json')
     config=json.loads(Path('config/piloto_12h.json').read_text())
     ref=referencia(config)
     m1=cargar_m1(comparacion/'m1_reajustado2020_2024.csv',a,ref)
@@ -77,7 +65,7 @@ def construir(comparacion,salida,sombra=None):
     contenido=contenido.replace('__MOTOR_VIVO__',js.read_text()).replace('__INTERFAZ_VIVA__',ui.read_text())
     (salida/'index.html').write_text(contenido)
     auditoria=dict(fuentes_sha256=fuentes,creacion_utc=payload['creacion_utc'],
-                   codigo_sha256=sha256(__file__),modo='HTML autocontenido; consulta Open-Meteo y Nager en modo actual; archivos sin red',
+                   codigo_sha256=sha256(__file__),modo='HTML autocontenido; consulta Open-Meteo y Nager en modo actual; caso histórico sin red',
                    salidas_sha256={'index.html':sha256(salida/'index.html')})
     (salida/'auditoria.json').write_text(json.dumps(auditoria,ensure_ascii=False,indent=2)+'\n')
     print('Piloto actual y archivo:',salida/'index.html')
@@ -122,8 +110,8 @@ button.secondary{background:white;border:1px solid #c4b5fd;color:#4c1d95}button:
 <section class="card" style="margin-top:20px"><h2>Cómo cambia el conteo dentro de la ventana</h2><svg id="horas" viewBox="0 0 1000 230" role="img" aria-label="Conteos por hora" style="width:100%;height:230px"></svg><div class="legend"><span class="teal">● M1</span><span class="violet">● Poisson</span><span>● Observados: solo en el caso histórico</span></div></section>
 <section class="card"><h2>Qué sabemos al evaluar todo 2024</h2><div id="anual"></div><p>El <strong>19,00 %</strong> corresponde a la captura global con presupuesto fraccionario del 5 % de horas-tramo. La comparación de esta sección usa <strong>12 tramos enteros por ventana</strong>. Son políticas diferentes.</p><p class="small">2024 ya se había explorado. La evaluación utiliza clima de reanálisis y no demuestra rendimiento con pronósticos meteorológicos emitidos en operación.</p></section>
 <section class="card" id="conclusiones"><h2>Conclusiones y alcance</h2><p>El prototipo implementa la generación de predicciones y la priorización de tramos en ventanas de 12 horas. La evaluación histórica permite contrastar sus resultados con siniestros registrados.</p><p>Para las emisiones del piloto no disponemos de registros completos de siniestros observados. Por ello, su desempeño con datos nuevos aún no se ha medido. Los resultados históricos de 2024 se muestran en la sección anterior.</p></section>
-<details class="card"><summary>Interpretación y trazabilidad</summary><p>Los conteos esperados pueden ser decimales: representan una media estimada, no una cantidad exacta de accidentes que necesariamente ocurrirá.</p><p>Cambiar la capacidad modifica la selección de tramos. En Hoy, la fecha, hora y lluvia recalculan las estimaciones con el mismo modelo; los archivos conservan predicciones fijas. Es un explorador ilustrativo, no una optimización con resultados observados. El desempate usa menor kilómetro.</p><p>Poisson es aditivo en el logaritmo y no incluye interacciones: hora y calendario comunes modifican el nivel de conteos, pero por sí solos no cambian el orden de los tramos cuando la categoría de lluvia es igual en toda la ruta. La lluvia diferente entre tramos sí puede cambiar prioridades.</p><p>La herramienta no acredita siniestros evitados ni riesgo por conductor. El flujo trimestral estudiado no equivale a exposición por vehículo-km y la candidata no lo utiliza.</p><p>En modo sombra se muestran predicciones archivadas y fechadas. Una ventana terminada no implica que ya se conozcan todos los siniestros ocurridos.</p><div id="trazabilidad" class="small"></div></details>
-<footer>FARO · Mesa 6 · Hoy requiere internet; los archivos funcionan sin conexión. Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo / ECMWF</a> (CC BY 4.0). Calendario: Nager.Date y revisión del equipo. Estimaciones experimentales; desempeño operativo sin evaluar.</footer></main>
+<details class="card"><summary>Interpretación y trazabilidad</summary><p>Los conteos esperados pueden ser decimales: representan una media estimada, no una cantidad exacta de accidentes que necesariamente ocurrirá.</p><p>Cambiar la capacidad modifica la selección de tramos. En Hoy, la fecha, hora y lluvia recalculan las estimaciones con el mismo modelo; el caso histórico conserva predicciones fijas. Es un explorador ilustrativo, no una optimización con resultados observados. El desempate usa menor kilómetro.</p><p>Poisson es aditivo en el logaritmo y no incluye interacciones: hora y calendario comunes modifican el nivel de conteos, pero por sí solos no cambian el orden de los tramos cuando la categoría de lluvia es igual en toda la ruta. La lluvia diferente entre tramos sí puede cambiar prioridades.</p><p>La herramienta no acredita siniestros evitados ni riesgo por conductor. El flujo trimestral estudiado no equivale a exposición por vehículo-km y la candidata no lo utiliza.</p><p>El caso histórico permite comparar con siniestros observados. Las predicciones actuales requieren registros completos para evaluar su desempeño.</p><div id="trazabilidad" class="small"></div></details>
+<footer>FARO · Mesa 6 · Hoy requiere internet; el caso histórico funciona sin conexión. Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo / ECMWF</a> (CC BY 4.0). Calendario: Nager.Date y revisión del equipo. Estimaciones experimentales; desempeño operativo sin evaluar.</footer></main>
 <script id="datos" type="application/json">__DATOS__</script>
 <script id="motor-vivo">__MOTOR_VIVO__</script>
 <script id="interfaz">
@@ -138,8 +126,8 @@ function caso(){return $('modo').value==='actual'?actual:DATA.casos[Number($('mo
 function mapa(c,n,top){let select=new Set(top.map(r=>r.tramo)),lat=c.tramos.map(r=>r.lat),lon=c.tramos.map(r=>r.lon),lo=Math.min(...lon),hi=Math.max(...lon),bottom=Math.min(...lat),upper=Math.max(...lat),x=r=>35+530*(r.lon-lo)/(hi-lo||1),y=r=>200-175*(r.lat-bottom)/(upper-bottom||1);let pts=[...c.tramos].sort((a,b)=>a.tramo-b.tramo);$('mapa-'+n).innerHTML=`<text x="20" y="18">Referencia espacial aproximada de los 255 tramos</text><polyline points="${pts.map(r=>`${x(r)},${y(r)}`).join(' ')}" fill="none" stroke="#dce1ed" stroke-width="2"/>`+pts.map(r=>`<circle cx="${x(r)}" cy="${y(r)}" r="${select.has(r.tramo)?4:2}" fill="${select.has(r.tramo)?'#6d28d9':'#c3c9d9'}"><title>Km ${r.tramo}–${r.tramo+5}: ${fmt(r['esperados_'+n],3)} esperados</title></circle>`).join('')}
 function porHora(c){let hs=c.horas,series=[['esperados_m1','#087f8c'],['esperados_poisson','#6d28d9']];if(c.tipo==='historico')series.push(['observados','#182039']);let max=Math.max(.1,...series.flatMap(([k])=>hs.map(r=>r[k]))),x=i=>55+i*880/(hs.length-1),y=v=>190-155*v/max;let s='<line x1="55" y1="190" x2="950" y2="190" stroke="#c3c9d9"/><text x="12" y="28">Conteos</text>';for(let f of [0,.5,1])s+=`<text x="8" y="${y(max*f)+4}">${fmt(max*f,1)}</text>`;for(let [key,color]of series){s+=`<polyline fill="none" stroke="${color}" stroke-width="3" points="${hs.map((r,i)=>`${x(i)},${y(r[key])}`).join(' ')}"/>`+hs.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[key])}" r="4" fill="${color}"><title>${key}: ${fmt(r[key],3)}</title></circle>`).join('')}hs.forEach((r,i)=>{if(i%2===0)s+=`<text x="${x(i)-20}" y="218">${new Date(r.inicio_local).toLocaleTimeString('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit'})}</text>`});$('horas').innerHTML=s}
 function render(){let c=caso(),n=Number($('capacidad').value);$('exportar').disabled=!c;$('descargar-emision').disabled=!c||c.tipo!=='vivo';
-if(!c){$('aviso').textContent='PRONÓSTICO ACTUAL · Se mostrará al disponer de lluvia y calendario válidos.';$('ventana').textContent='Selecciona una ventana futura';$('meta').textContent='';$('fuente').textContent='Puedes explorar las emisiones archivadas desde el selector superior.';for(let m of ['m1','poisson'])for(let k of ['stats-','tabla-','mapa-'])$(k+m).innerHTML='';$('horas').innerHTML='';return;}
-let historico=c.tipo==='historico';$('aviso').className='notice'+(c.tipo==='vivo'?' live':'');$('n').textContent=n;$('porcentaje').textContent=fmt(100*n/c.tramos.length)+' % de '+c.tramos.length+' tramos';$('ventana').textContent=fecha(c.inicio)+' → '+fecha(c.fin);$('meta').textContent='Ajuste: '+c.ajuste+' · '+c.clima+(c.emision?' · Emisión UTC: '+c.emision:'');$('fuente').textContent=c.fuente;$('aviso').textContent=historico?'REPRODUCCIÓN HISTÓRICA · Mismo ejemplo de la presentación. Permite contrastar predicciones con observados; una ventana aislada no acredita desempeño general.':c.tipo==='vivo'?'PRONÓSTICO ACTUALIZADO · Ventana futura de 12 horas · Estimación experimental sin evaluación observada.':'PILOTO EXPERIMENTAL · EMISIÓN ARCHIVADA · Predicciones y prioridades generadas para la ventana indicada.';
+if(!c){$('aviso').textContent='PRONÓSTICO ACTUAL · Se mostrará al disponer de lluvia y calendario válidos.';$('ventana').textContent='Selecciona una ventana futura';$('meta').textContent='';$('fuente').textContent='Puedes explorar el caso histórico desde el selector superior.';for(let m of ['m1','poisson'])for(let k of ['stats-','tabla-','mapa-'])$(k+m).innerHTML='';$('horas').innerHTML='';return;}
+let historico=c.tipo==='historico';$('aviso').className='notice'+(c.tipo==='vivo'?' live':'');$('n').textContent=n;$('porcentaje').textContent=fmt(100*n/c.tramos.length)+' % de '+c.tramos.length+' tramos';$('ventana').textContent=fecha(c.inicio)+' → '+fecha(c.fin);$('meta').textContent='Ajuste: '+c.ajuste+' · '+c.clima+(c.emision?' · Emisión UTC: '+c.emision:'');$('fuente').textContent=c.fuente;$('aviso').textContent=historico?'REPRODUCCIÓN HISTÓRICA · Mismo ejemplo de la presentación. Permite contrastar predicciones con observados; una ventana aislada no acredita desempeño general.':'PRONÓSTICO ACTUALIZADO · Ventana futura de 12 horas · Estimación experimental sin evaluación observada.';
 for(let model of ['m1','poisson']){let top=orden(c,model).slice(0,n),total=c.tramos.reduce((s,r)=>s+r['esperados_'+model],0),obs=historico?c.tramos.reduce((s,r)=>s+r.observados,0):null,dentro=historico?top.reduce((s,r)=>s+r.observados,0):null;$('stats-'+model).innerHTML=`<div><div class="big">${fmt(total)}</div><div class="small">Siniestros esperados · toda la ruta</div></div><div><div class="big">${historico?dentro+' / '+obs:top.length}</div><div class="small">${historico?'Observados en tramos priorizados':'Tramos priorizados en esta ventana'}</div></div>`;$('tabla-'+model).innerHTML='<table><thead><tr><th>Prioridad</th><th>Tramo (km)</th><th>Esperados 12 h</th>'+(c.tipo==='vivo'?'<th>Lluvia 12 h (mm)</th>':'')+(historico?'<th>Observados</th>':'')+'</tr></thead><tbody>'+top.map((r,i)=>`<tr><td>${i+1}</td><td>${r.tramo}–${r.tramo+5}</td><td>${fmt(r['esperados_'+model],3)}</td>${c.tipo==='vivo'?'<td>'+fmt(r.lluvia_mm,2)+'</td>':''}${historico?'<td>'+r.observados+'</td>':''}</tr>`).join('')+'</tbody></table>';mapa(c,model,top)}porHora(c)}
 $('modo').addEventListener('change',render);$('capacidad').addEventListener('input',render);$('reiniciar').onclick=()=>{$('capacidad').value=12;render()};$('exportar').onclick=()=>{let c=caso();if(!c)return;let n=Number($('capacidad').value),rows=['modo,inicio,fin,modelo,prioridad,tramo_km,esperados_12h'];for(let m of ['m1','poisson'])orden(c,m).slice(0,n).forEach((r,i)=>rows.push([c.tipo,c.inicio,c.fin,m,i+1,r.tramo,r['esperados_'+m]].join(',')));let url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='prioridades_'+c.tipo+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
 function descargarArchivo(texto,nombre,tipo){const u=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
@@ -151,8 +139,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--comparacion',type=Path,default=Path('resultados/feria/comparacion'))
     p.add_argument('--salida',type=Path,default=Path('resultados/feria/demo'))
-    p.add_argument('--sombra',type=Path)
-    a=p.parse_args();construir(a.comparacion,a.salida,a.sombra)
+    a=p.parse_args();construir(a.comparacion,a.salida)
 
 
 if __name__=='__main__':main()

@@ -11,7 +11,7 @@ las tablas; la revisión gráfica y aprobación final del póster corresponden a
 
 Abrir `demo/index.html` del paquete en un navegador. No requiere instalar Python
 ni entrenar. La vista Hoy consulta lluvia por internet y recalcula las próximas
-12 horas; los casos histórico y archivado funcionan sin conexión. La fuente nueva
+12 horas; el caso histórico funciona sin conexión. La fuente nueva
 es ECMWF IFS HRES 9 km; no cambia las emisiones originales ni demuestra aciertos.
 El calendario revisado llega al 05/12/2026. Ver `docs/feria/piloto_actual.md` en el
 repositorio para alcance, actualización y respaldo JSON.

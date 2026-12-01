@@ -127,6 +127,14 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **01/12/2026** se retiró de la demo la opción «Piloto · emisión registrada»,
+a petición de Diego. Quedan Hoy y el caso histórico de 2024. Las capturas y
+emisiones anteriores se conservan como respaldo. Se actualizan generador, prueba
+del selector, instrucciones, copia de feria y paquete. Para presentar quedan la
+prueba visual en el computador de feria, respaldo en video, PDF/envíos del póster
+y ensayo; no se dan esas gestiones humanas por realizadas. La evaluación con
+siniestros observados completos sigue siendo una limitación externa.
+
 El **01/12/2026**, a solicitud de Diego, la demo incorpora **Hoy**, selector de
 fecha/hora y consulta de lluvia cada 30 minutos mientras está abierta. El mismo
 modelo portátil recalcula conteos y prioridades; los archivos conservan sus fechas.

@@ -9,7 +9,7 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 
 - [Piloto actual y archivos](../../resultados/feria/demo/index.html): abre en Hoy,
   consulta lluvia por internet y recalcula una ventana futura de 12 horas. Permite
-  elegir fecha y hora. Los casos histórico y archivado funcionan sin conexión.
+  elegir fecha y hora. El caso histórico funciona sin conexión; la emisión registrada se retiró del selector.
   [Uso, fuentes, calendario y límites](piloto_actual.md).
 - [Material técnico para Máximo](../../resultados/feria/material_maximo/LEEME.md):
   texto de póster, figuras PNG/SVG, cifras, diccionario, interpretación y guion.
@@ -57,25 +57,22 @@ No incorpora incertidumbre de reajuste. En DST los bloques civiles pueden tener
 
 ## Diseño de la demo: Martín
 
-Por indicación de Diego, la interfaz muestra el trabajo técnico implementado:
-predicciones generadas, prioridades, mapa y evolución horaria. En el modo piloto
-se retiró la tarjeta «Pendiente» y se muestra el número de tramos priorizados.
-La sección visible «Conclusiones y alcance» explica que no disponemos de registros
-observados completos de las ventanas de noviembre y que su desempeño con datos
-nuevos no se ha medido. La ausencia de esos registros es una limitación de datos;
-no debe confundirse con una falla de la interfaz ni con una evaluación realizada.
+La interfaz vigente del 01/12 muestra Hoy con pronóstico actualizado y el caso
+histórico de 2024. Diego solicitó retirar del selector la emisión registrada;
+sus originales permanecen conservados. La pantalla mantiene conteos esperados,
+prioridades, mapas, curvas y exportación, con las fechas y limitaciones visibles.
+El desempeño de las emisiones nuevas no se ha medido por falta de observados
+completos; no es una tarea de diseño que podamos dar por resuelta.
 
-Martín trabajará sobre `codigo/visualizacion/demo_feria.py`: `PLANTILLA` contiene
-HTML, CSS y JavaScript; `construir()` incorpora las tablas verificadas. La salida
-`resultados/feria/demo/index.html` es generada: editar únicamente esa copia se
-pierde al regenerar y rompe su auditoría. Mantener los modos histórico/piloto,
-la fecha de emisión, los conteos decimales, la distinción de políticas y la
-conclusión sobre observados no disponibles. No modificar modelos para rediseñar.
+Para cambios de diseño, editar `codigo/visualizacion/demo_feria.py` y, si afectan
+los controles vivos, `piloto_vivo_ui.js`. No cambiar solo el HTML generado: se
+perdería al regenerar y rompería su auditoría. Conservar Hoy, caso histórico,
+fecha de descarga, ventana de 12 horas, distinción de políticas y límites.
 
 Después del cambio, desde la raíz:
 
 ```bash
-.venv/bin/python proyecto.py demo_feria --sombra resultados/piloto_feria/20261126T170148122268Z
+.venv/bin/python proyecto.py demo_feria
 MPLCONFIGDIR=/tmp/siniestros-matplotlib .venv/bin/python proyecto.py material_feria --actualizar
 .venv/bin/python proyecto.py verificar_feria --sombra resultados/piloto_feria/20261126T170148122268Z
 node tests/test_demo_feria.js resultados/feria/demo/index.html
@@ -137,13 +134,13 @@ el instante actual; no permite simular un pronóstico emitido retrospectivamente
 ```bash
 .venv/bin/python proyecto.py piloto_feria
 .venv/bin/python proyecto.py piloto_feria --reproducir resultados/piloto_feria/IDENTIFICADOR_EMISION
-.venv/bin/python proyecto.py demo_feria --sombra resultados/piloto_feria/IDENTIFICADOR_EMISION --salida resultados/feria/demo_nueva
+.venv/bin/python proyecto.py demo_feria --salida resultados/feria/demo_nueva
 ```
 
 Las capturas y emisiones permanecen locales y fechadas. Para inspeccionar una
-emisión nueva, abrir la demo recién creada; el modo archivado conserva la emisión
-del 26/11 y su fecha visible. Desde el 01/12 también existe la vista Hoy, que
-consulta pronósticos y usa el motor portátil en el navegador; ver `piloto_actual.md`. Una ventana vencida no se anuncia como alerta vigente.
+emisión nueva del CLI, conservar y consultar sus archivos propios; ya no se
+incorpora al selector de la demo. Desde el 01/12 la vista Hoy consulta pronósticos
+y usa el motor portátil en el navegador; ver `piloto_actual.md`. Una ventana vencida no se anuncia como alerta vigente.
 
 La demo explica además un límite estructural de la candidata: al ser aditiva en
 el logaritmo y carecer de interacciones, hora/calendario comunes modifican el nivel
