@@ -1,6 +1,6 @@
 {
-  "creacion_utc": "2026-12-01T18:56:33.520368+00:00",
-  "codigo_sha256": "2877b1e0f643137dec612f55bd207db239a5b46d8a08a2ebf626acfe6f50e93e",
+  "creacion_utc": "2026-12-01T19:11:01.094911+00:00",
+  "codigo_sha256": "e9536d4fb6ce0265355990d11b66d959a097a7164846982811ce73bc7762458a",
   "fuentes_sha256": {
     "resultados/feria/comparacion/auditoria.json": "c1a098e00b41b4726f31a0b84e41a6937cbe2e0066e92cb777c2fba96e944d66",
     "resultados/feria/regularizacion/auditoria.json": "38ef9423454abf2117580f150d08d275fa67d0280db600e786db2b205f81772b",
@@ -8,6 +8,6 @@
     "resultados/modelos/metricas.csv": "a00a2e20e833c8869dcff2e73634918db2846e6db89a57484c09be6d1d154e07",
     "resultados/modelos/bootstrap.csv": "189f690468eb4917e9c1d9831c39c630045642902249ef5872db60c17d51a83d"
   },
-  "manifiesto_sha256": "007c1d7327f67badcdeff92467e84f60ddcde63cb96a985d3d128261ddb7570c",
-  "estado": "Material técnico preparado; diseño y aprobación de póster pendientes"
+  "manifiesto_sha256": "08204bbd648615c5887b69706fdce5bebcbd2435dfd157900682a7a13b03b74c",
+  "estado": "Material técnico preparado; no acredita carga digital, impresión ni ensayo del equipo"
 }

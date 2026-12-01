@@ -17,8 +17,9 @@ El calendario revisado llega al 05/12/2026. Ver `docs/feria/piloto_actual.md` en
 repositorio para alcance, actualización y respaldo JSON.
 
 Mantener encabezado e identidad institucional, color #6D28D9, Mesa 6 e integrantes.
-Según el plan del equipo, póster A0 para impresión el 29/11; póster y logo PNG 2:1
-para carga el 30/11. Cotejar la rúbrica completa y los últimos avisos antes del envío.
+El correo de impresión y la carga digital de póster y logo PNG 2:1 son gestiones
+distintas. Consultar `docs/feria/poster_canva.md` y la revisión final del 01/12
+para el estado comprobado; no deducir la carga o impresión a partir de este paquete.
 Martín mejorará el diseño de la demo desde `codigo/visualizacion/demo_feria.py`,
 conservando datos, fechas y conclusiones sobre los observados no disponibles.
 El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.

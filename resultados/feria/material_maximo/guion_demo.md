@@ -16,6 +16,7 @@
 6. «El siguiente paso es evaluar varias ventanas con registros completos. La
    herramienta apoya una priorización; todavía no es un sistema operativo validado.»
 
-Antes de la feria: comprobar la demo en el computador que llevarán. Para mostrar
-una emisión más reciente, emitir explícitamente, verificarla y regenerar el HTML.
-Una captura antigua se presenta como archivo, sin llamarla pronóstico vigente.
+Antes de la feria: comprobar la demo en el computador que llevarán. En Hoy,
+usar «Actualizar pronóstico», comprobar la ventana y guardar la emisión JSON.
+No hace falta regenerar el HTML para actualizar esa vista. Sin conexión, mostrar
+el caso histórico con su fecha; no presentarlo como pronóstico vigente.

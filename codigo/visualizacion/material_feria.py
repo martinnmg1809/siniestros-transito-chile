@@ -199,9 +199,10 @@ parámetro con estos gráficos posteriores al desarrollo.
 6. «El siguiente paso es evaluar varias ventanas con registros completos. La
    herramienta apoya una priorización; todavía no es un sistema operativo validado.»
 
-Antes de la feria: comprobar la demo en el computador que llevarán. Para mostrar
-una emisión más reciente, emitir explícitamente, verificarla y regenerar el HTML.
-Una captura antigua se presenta como archivo, sin llamarla pronóstico vigente.
+Antes de la feria: comprobar la demo en el computador que llevarán. En Hoy,
+usar «Actualizar pronóstico», comprobar la ventana y guardar la emisión JSON.
+No hace falta regenerar el HTML para actualizar esa vista. Sin conexión, mostrar
+el caso histórico con su fecha; no presentarlo como pronóstico vigente.
 ''')
     (a.salida/'preguntas_defensa.md').write_text('''# Preguntas para preparar la defensa
 
@@ -251,8 +252,9 @@ El calendario revisado llega al 05/12/2026. Ver `docs/feria/piloto_actual.md` en
 repositorio para alcance, actualización y respaldo JSON.
 
 Mantener encabezado e identidad institucional, color #6D28D9, Mesa 6 e integrantes.
-Según el plan del equipo, póster A0 para impresión el 29/11; póster y logo PNG 2:1
-para carga el 30/11. Cotejar la rúbrica completa y los últimos avisos antes del envío.
+El correo de impresión y la carga digital de póster y logo PNG 2:1 son gestiones
+distintas. Consultar `docs/feria/poster_canva.md` y la revisión final del 01/12
+para el estado comprobado; no deducir la carga o impresión a partir de este paquete.
 Martín mejorará el diseño de la demo desde `codigo/visualizacion/demo_feria.py`,
 conservando datos, fechas y conclusiones sobre los observados no disponibles.
 El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.
@@ -264,7 +266,7 @@ El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.
     audit=dict(creacion_utc=pd.Timestamp.now(tz='UTC').isoformat(),codigo_sha256=sha256(__file__),
                fuentes_sha256={str(f):sha256(f) for f in [comp/'auditoria.json',RUTA/'regularizacion/auditoria.json',RUTA/'demo/auditoria.json',Path('resultados/modelos/metricas.csv'),Path('resultados/modelos/bootstrap.csv')]},
                manifiesto_sha256=sha256(a.salida/'manifiesto.csv'),
-               estado='Material técnico preparado; diseño y aprobación de póster pendientes')
+               estado='Material técnico preparado; no acredita carga digital, impresión ni ensayo del equipo')
     (a.salida/'auditoria.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
     paquete=RUTA/'paquete_maximo.zip'
     with zipfile.ZipFile(paquete,'w',zipfile.ZIP_DEFLATED) as z:

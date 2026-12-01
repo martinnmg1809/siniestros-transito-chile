@@ -21,6 +21,7 @@ constituye exposición por vehículo-km. La evaluación es retrospectiva.
 ## Empezar aquí
 
 - [Feria: demo, integración técnica y material para Máximo](docs/feria/README.md).
+- [Revisión final del 01/12: comprobaciones y cierre para la feria](docs/feria/revision_final_2026_12_01.md).
 - [Póster aprobado en Canva: respaldo y guía de exportación](docs/feria/poster_canva.md).
 - [Notebook final ejecutado](notebooks/EntregaFinal_Proyecto_DS.ipynb) · [versión HTML](notebooks/EntregaFinal_Proyecto_DS.html) · [cómo reproducirlo](notebooks/README.md).
 - [Ejecutarlo en Google Colab](notebooks/COLAB.md): el mismo notebook, con datos y código incorporados.
@@ -127,6 +128,19 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **01/12/2026** se realizó la [revisión final para la feria del 02/12](docs/feria/revision_final_2026_12_01.md).
+Pasaron las 106 pruebas locales, el cierre científico con artefactos, datos/flujo
+y la verificación de feria. En una copia pública aislada pasaron 105 pruebas y
+se omitió una por una fuente original descargable no incluida. Se comprobaron
+notebook/HTML, sus 26 insumos incorporados, consultas meteorológicas y ventanas
+actual/futura. Se revisó el PDF final; el correo acredita envío de póster y logo
+el 30/11, y el PNG cumple 2:1. Se corrigieron las instrucciones de actualización
+de Hoy y se regeneró el paquete, sin reentrenar. Quedan confirmar Drive e impresión,
+probar visualmente el portátil de feria, escanear el QR y ensayar con respaldo.
+El entorno local tiene conflictos de dependencias aunque las comprobaciones
+funcionaron; la demo HTML no necesita Python. Los observados completos siguen
+siendo una limitación externa, no una evaluación realizada.
+
 El **01/12/2026** se retiró de la demo la opción «Piloto · emisión registrada»,
 a petición de Diego. Quedan Hoy y el caso histórico de 2024. Las capturas y
 emisiones anteriores se conservan como respaldo. Se actualizan generador, prueba
@@ -162,8 +176,9 @@ coinciden con el borrador aprobado. Conserva identidad institucional, los cinco
 correos, la distinción entre captura global y 12 tramos, y las limitaciones del
 piloto. El logo del proyecto se dejó en blanco por su indicación. Se versionan
 texto, gráfico, QR, vista previa y hashes, sin reentrenar ni cambiar resultados.
-La [guía del póster](docs/feria/poster_canva.md) deja a Máximo la edición posterior,
-exportación del PDF para impresión y envío; todavía no se exportó ni envió ese PDF.
+La [guía del póster](docs/feria/poster_canva.md) dejó a Máximo la edición posterior,
+exportación del PDF para impresión y envío; esas gestiones no estaban realizadas
+en aquella revisión. Su estado comprobado al 01/12 figura al inicio de la bitácora.
 
 El **26/11/2026**, por indicación de Diego, la demo de feria presenta predicciones
 y prioridades generadas, y reemplaza la tarjeta «Pendiente» por la cantidad de

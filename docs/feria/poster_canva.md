@@ -1,5 +1,21 @@
 # Póster editable para la feria
 
+## Estado comprobado al 01/12/2026
+
+El equipo continuó el diseño original y añadió el logo FARO. Se revisó el PDF
+final `PosterDSGrupo3Siniestros.pdf`: una página A1, sin recortes visibles y con
+cifras coherentes con las tablas. Diego envió ese PDF y el logo al encargado de
+impresión el 30/11 a las 22:53; hubo una reacción del destinatario. El logo adjunto
+es PNG de 1.000 × 500 píxeles, relación 2:1. No se acredita impresión terminada
+ni carga en la carpeta de Drive, que es un trámite distinto y no fue accesible.
+
+La [revisión final](revision_final_2026_12_01.md) detalla comprobaciones, horario
+y pendientes. Las secciones siguientes documentan la preparación del **26/11**;
+sus recursos y hashes son el respaldo de aquel borrador, no el PDF final enviado.
+El diseño de Canva sigue siendo el mismo, sin duplicarlo ni sustituir su auditoría.
+
+## Borrador y respaldo del 26/11/2026
+
 **Predicción dinámica de siniestros en carreteras chilenas**. El 26/11/2026,
 por encargo de Diego y con asistencia de Codex, se completó el borrador en Canva.
 Diego revisó la vista previa y autorizó guardarlo. La versión guardada se volvió
@@ -78,7 +94,10 @@ tres de feedback. El póster apoya la explicación; no reemplaza el ensayo ni la
 prueba del computador de feria. El trabajo de diseño de la demo continúa a cargo
 de Martín y la comunicación de feria a cargo de Máximo.
 
-## Exportación y entrega: Máximo
+## Procedimiento original de exportación y entrega: Máximo
+
+Estado histórico del 26/11; consultar la actualización del 01/12 al inicio.
+El aviso posterior amplió el plazo de impresión al 01/12 a las 12:00.
 
 1. Abrir el diseño guardado en Canva desde el enlace del chat. Revisar el texto
    al ampliar, las etiquetas del gráfico y el QR desde otro dispositivo. Si se

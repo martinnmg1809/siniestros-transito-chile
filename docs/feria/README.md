@@ -7,6 +7,8 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 
 ## Acceso rápido
 
+- [Revisión final del 01/12 y comprobaciones antes de salir](revision_final_2026_12_01.md):
+  pruebas ejecutadas, estado real del póster, Drive/impresión por confirmar y ensayo.
 - [Piloto actual y archivos](../../resultados/feria/demo/index.html): abre en Hoy,
   consulta lluvia por internet y recalcula una ventana futura de 12 horas. Permite
   elegir fecha y hora. El caso histórico funciona sin conexión; la emisión registrada se retiró del selector.
@@ -31,8 +33,8 @@ aprobado estas nuevas tareas. La presentación y el póster siguen a cargo de M�
 | Martín: regularización | Grilla de 8 l2, dos folds, 16 convergencias, 32 filas de métricas, curvas y explicación | Ejecutado; no cambia candidata ni usa 2024 para elegir |
 | Martín: diseño de la demo | Encargo de Diego del 26/11; interfaz y recursos técnicos ya disponibles | Martín mejorará presentación visual y usabilidad; conservar fechas, datos y conclusiones |
 | Cristóbal: métricas y comparador | Nueve métricas originales verificadas para ambos modelos; 732 ventanas civiles, 12 tramos, IC semanal y caso de julio | Ejecutado; la mejora con 12 tramos es incierta |
-| Diego: piloto y demo | Emisión M1/Poisson conjunta, reproducción sin red, selector histórico/sombra, capacidad y CSV | Ejecutado técnicamente; falta revisión visual en el equipo de feria y video |
-| Máximo: comunicación | Material técnico disponible; póster en plantilla oficial de Canva aprobado por Diego y guardado; rúbrica completa revisada | Continuar edición si hace falta, exportar y revisar PDF, enviar y ensayar; logo en blanco por indicación de Diego |
+| Diego: piloto y demo | Emisión M1/Poisson conjunta, reproducción sin red, Hoy e histórico, capacidad, JSON y CSV; emisiones archivadas fuera del selector | Ejecutado técnicamente; falta revisión visual en el equipo de feria y video |
+| Máximo: comunicación | PDF final inspeccionado; póster y logo PNG 2:1 enviados por Diego el 30/11, con reacción del destinatario | Confirmar impresión, carga separada en Drive, diapositivas y ensayo; ver revisión final del 01/12 |
 
 ## Qué muestran los nuevos resultados
 
