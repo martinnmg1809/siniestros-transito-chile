@@ -5,14 +5,21 @@
     "resultados/piloto/modelo_poisson.json": "8900b0f92dfd8795ae27de0ad9769dbd918fbc9e656f4cd8d114b31817a294f2",
     "resultados/modelos/referencia_limpia.csv": "4983bdfd7571a7871ef966f8c5648d9c7b70391bc3c6d3ed70ba1eee75c864de",
     "config/calendario_piloto.csv": "5cef37dc646c069ae8c4ca5295044c1d2b476a3bc3b38533d6c1fd1651c50007",
+    "config/calendario_piloto_ampliacion.csv": "72091bfb4b62cf96423558524b374569c362bf4c030bd26236dea8bdf1e04e40",
     "resultados/feria/comparacion/m1_reajustado2020_2024.csv": "bcecc906f5764d40497f6f6f4496738a450d056f25f69f6b6f62290cd8abd060",
     "codigo/visualizacion/piloto_vivo.js": "97103682e6a8fc0f8b3203788a5d81e1cf1706d09c894b1dc0e87f6019da8955",
-    "codigo/visualizacion/piloto_vivo_ui.js": "38218aa25421da26ff72cdd2e06b4784c7cf9a70ff8932e22a70a9a75f0765a7"
+    "codigo/visualizacion/piloto_vivo_ui.js": "8f97409630ba776ac429eecffef555eb0a387f447a0edd2d92e9000cb93705c5"
   },
-  "creacion_utc": "2026-12-01T18:55:59.373271+00:00",
-  "codigo_sha256": "88d83888738e8fe2985485362d41defecc4711639a533070daad9f06c4f8cf18",
+  "creacion_utc": "2026-12-11T22:25:00.859159+00:00",
+  "codigo_sha256": "cd256c3329f09f1fd53bcd2f5198c1e6061802bd1beba1dee024fb61377c47ca",
   "modo": "HTML autocontenido; consulta Open-Meteo y Nager en modo actual; caso histórico sin red",
   "salidas_sha256": {
-    "index.html": "0f876c5f5481640bb4ded1cb7287940ac4a1f91d3cb4233a42291bad2f47d678"
+    "index.html": "ce20915a28b1fab4747564fc64fd4ed71eb0f77c66d1a6e876b32d38c8b5b0a3"
+  },
+  "insumos_no_verificados": {
+    "archivos": [
+      "resultados/modelos/artefactos/ruta_completa_Poisson_clima_2024.joblib"
+    ],
+    "motivo": "Artefacto excluido de Git ausente en el entorno; las tablas históricas sí se verificaron por SHA256. Regenerar sin la opción donde exista el artefacto."
   }
 }

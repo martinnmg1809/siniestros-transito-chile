@@ -3,9 +3,12 @@ let capturaViva=null,ocupado=false,automatico=true,ultimoIntento=0;
 const claveCache='faro-pronostico-v1-'+DATA.vivo.modelo_sha256+'-'+DATA.vivo.config.meteorologia;
 function limitesFecha() {
   const hoy=FaroLive.local(Date.now()).fecha,fechas=Object.keys(DATA.vivo.calendario).sort();
-  $('dia').min=hoy;$('dia').max=[fechas[fechas.length-1],FaroLive.sumarDia(hoy,5)].sort()[0];
+  const ultima=fechas[fechas.length-1],vencido=ultima<hoy;
+  // Nunca un rango imposible: si el calendario venció, el máximo es hoy y el motor lo rechaza con su motivo.
+  $('dia').min=hoy;$('dia').max=vencido?hoy:[ultima,FaroLive.sumarDia(hoy,5)].sort()[0];
   if(automatico)$('dia').value=hoy;
-  $('cobertura').textContent='Hora de Chile · Ventanas de 12 horas · Calendario revisado hasta '+fechas[fechas.length-1];
+  $('cobertura').textContent='Hora de Chile · Ventanas de 12 horas · Calendario revisado hasta '+ultima+
+    (vencido?' · Fechas posteriores pendientes de revisión del equipo':' · Días cercanos a feriados bloqueados');
 }
 function opcionesHora() {
   const anterior=$('hora').value,hoy=FaroLive.local(Date.now()).fecha,base=$('dia').value;

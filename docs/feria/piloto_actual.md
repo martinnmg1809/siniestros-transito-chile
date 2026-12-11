@@ -65,6 +65,12 @@ ventana deben estar cubiertas: una ventana del 05/12 que termina el 06/12 se
 bloquea. La selección se limita además al horizonte del pronóstico. Extender el
 calendario requiere una revisión explícita del equipo; no se extrapola como «no».
 
+Desde el 11/12/2026, la demo agrega `config/calendario_piloto_ampliacion.csv`
+(11–22/12 y 28–29/12, días ordinarios a más de dos días de 08/12, 25/12 y 01/01),
+pendiente de confirmación del responsable del calendario. El calendario original
+y su auditoría de fuentes no cambian. Si Hoy no puede calcular un pronóstico, la
+página muestra el caso histórico con un aviso explícito en lugar de quedar vacía.
+
 Se conserva solo la última descarga en el almacenamiento local del navegador,
 identificada con el hash del modelo. Puede reutilizarse hasta 120 minutos, con
 fecha visible. Una falla de red se informa y no se presenta como actualización

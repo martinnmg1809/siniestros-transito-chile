@@ -128,6 +128,24 @@ falta reentrenar para verificar tablas, cobertura o modelos existentes.
 
 ## Bitácora y colaboración
 
+El **11/12/2026**, Martín revisó la demo y vio que **Hoy** no dibujaba mapas.
+La causa fue el calendario revisado, que terminaba el 05/12: la página rechazaba la fecha
+y dejaba vacíos mapas, tablas y cifras. Además, el selector de día quedaba con
+un rango imposible (mínimo 11/12, máximo 05/12). Se aplicaron dos correcciones:
+`config/calendario_piloto_ampliacion.csv` agrega días ordinarios del 11–22/12 y
+del 28–29/12, solo para la demo, a más de dos días de los feriados 08/12, 25/12 y 01/01.
+El calendario auditado original no cambia y la página sigue bloqueando en vivo
+los días cercanos a feriados de Nager. Si no hay pronóstico válido, Hoy muestra
+el caso histórico con un aviso de que no corresponde a hoy, en vez de quedar vacío.
+La demo se regeneró con `--omitir-artefactos-ausentes`: el joblib
+`ruta_completa_Poisson_clima_2024.joblib` no estaba en el entorno, las tablas
+históricas sí se verificaron y la omisión queda anotada en `resultados/feria/demo/auditoria.json`.
+Solo se actualizó la copia de la demo del material de Máximo (`material_feria --solo-demo`),
+sin redibujar figuras. Pasaron las pruebas de feria/piloto y la verificación de
+feria salvo ese artefacto; un navegador con lluvia simulada dibujó los mapas del 11/12
+y mostró el respaldo para fechas sin cobertura. Pendiente: que el responsable del calendario
+confirme la ampliación y regenerar la demo donde exista el artefacto.
+
 El **01/12/2026** se realizó la [revisión final para la feria del 02/12](docs/feria/revision_final_2026_12_01.md).
 Pasaron las 106 pruebas locales, el cierre científico con artefactos, datos/flujo
 y la verificación de feria. En una copia pública aislada pasaron 105 pruebas y

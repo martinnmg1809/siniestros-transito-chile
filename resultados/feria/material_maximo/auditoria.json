@@ -1,13 +1,13 @@
 {
-  "creacion_utc": "2026-12-01T19:11:01.094911+00:00",
-  "codigo_sha256": "e9536d4fb6ce0265355990d11b66d959a097a7164846982811ce73bc7762458a",
+  "creacion_utc": "2026-12-11T22:25:47.028090+00:00",
+  "codigo_sha256": "09c91770b238a498e6a0073cc24182f94fc4ff8dfa427d0f5d0bd5d42d70e801",
   "fuentes_sha256": {
     "resultados/feria/comparacion/auditoria.json": "c1a098e00b41b4726f31a0b84e41a6937cbe2e0066e92cb777c2fba96e944d66",
     "resultados/feria/regularizacion/auditoria.json": "38ef9423454abf2117580f150d08d275fa67d0280db600e786db2b205f81772b",
-    "resultados/feria/demo/auditoria.json": "8a8f7a7093bc053e770953556b928146db994ef4f5b6c66de974ca6c39e508af",
+    "resultados/feria/demo/auditoria.json": "1b37776bbad67531148a51b66ac9e92f7e7ec6103dcf135628d0e83f6a739ac3",
     "resultados/modelos/metricas.csv": "a00a2e20e833c8869dcff2e73634918db2846e6db89a57484c09be6d1d154e07",
     "resultados/modelos/bootstrap.csv": "189f690468eb4917e9c1d9831c39c630045642902249ef5872db60c17d51a83d"
   },
-  "manifiesto_sha256": "08204bbd648615c5887b69706fdce5bebcbd2435dfd157900682a7a13b03b74c",
+  "manifiesto_sha256": "50f0aa18a1617debc47bc3a74f8a53239d094c49b07daf567bdade1f7bd17c42",
   "estado": "Material técnico preparado; no acredita carga digital, impresión ni ensayo del equipo"
 }

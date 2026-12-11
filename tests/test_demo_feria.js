@@ -12,7 +12,11 @@ const context=vm.createContext({document,console,Blob,setInterval(){},localStora
 scripts.forEach(s=>vm.runInContext(s,context));
 assert.equal(el('modo').value,'actual');
 assert.equal(el('dia').value,vm.runInContext('FaroLive.local(Date.now()).fecha',context));
-assert.equal(el('tabla-poisson').innerHTML,''); // Sin red no se inventa un pronóstico actual.
+// Sin red no se inventa un pronóstico actual: se muestra el caso histórico, rotulado.
+assert.match(el('aviso').textContent,/NO DISPONIBLE/);assert.match(el('aviso').textContent,/no corresponde a hoy/);
+assert.match(el('stats-poisson').innerHTML,/6,34/);assert.doesNotMatch(el('tabla-poisson').innerHTML,/Lluvia 12 h/);
+assert.equal(el('exportar').disabled,true);assert.equal(el('descargar-emision').disabled,true);
+assert.ok(el('dia').max>=el('dia').min,'Rango de fechas imposible');
 el('modo').value='0';el('modo').handlers.change();
 assert.equal(el('n').textContent,12);
 assert.match(el('stats-m1').innerHTML,/4,04/);
@@ -56,7 +60,7 @@ const seco=el('stats-poisson').innerHTML;
 vm.runInContext("capturaViva.registros.filter(r=>r.tipo==='clima').forEach(r=>r.datos.forEach(v=>v.hourly.precipitation.fill(1)));calcularVivo();",context);
 assert.notEqual(el('stats-poisson').innerHTML,seco);
 vm.runInContext("capturaViva.registros[0].datos[0].hourly.precipitation[0]=null;calcularVivo();",context);
-assert.equal(el('tabla-poisson').innerHTML,'');assert.equal(el('descargar-emision').disabled,true);
+assert.doesNotMatch(el('tabla-poisson').innerHTML,/Lluvia 12 h/);assert.match(el('aviso').textContent,/NO DISPONIBLE/);assert.equal(el('descargar-emision').disabled,true);
 assert.match(el('conexion').textContent,/Falta lluvia/);
 el('modo').value='0';el('modo').handlers.change();
 assert.match(el('stats-poisson').innerHTML,/6,34/); // El archivo sigue disponible tras un fallo vivo.

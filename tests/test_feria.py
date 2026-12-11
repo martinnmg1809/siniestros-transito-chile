@@ -18,6 +18,7 @@ from evaluacion_feria import seleccionar, comparar_ventana, bootstrap_ventanas
 from insumos_piloto import calendario
 from piloto_feria import cargar_m1
 from verificar_feria import manifiesto
+from demo_feria import calendario_demo
 from insumos_piloto import sha256
 
 
@@ -63,6 +64,21 @@ class FeriaTests(unittest.TestCase):
                 f=Path(td)/'cal.csv';f.write_text('fecha,dia\n2026-12-06,no\n')
                 with self.assertRaisesRegex(ValueError,'cercano a un feriado'):
                     calendario(ROOT,registro,f,pd.date_range('2026-12-06T12:00Z',periods=2,freq='h'),c)
+
+    def test_ampliacion_calendario_demo(self):
+        c=json.loads((ROOT/'config/piloto_12h.json').read_text())
+        c['calendario']=ROOT/c['calendario']
+        cal=calendario_demo(c,ROOT/'config/calendario_piloto_ampliacion.csv')
+        self.assertFalse(cal.fecha.duplicated().any())
+        self.assertTrue(cal.dia.eq('no').all())
+        fechas=pd.to_datetime(cal.fecha)
+        for festivo in pd.to_datetime(['2026-12-08','2026-12-25','2027-01-01']):
+            self.assertTrue(((fechas-festivo).dt.days.abs()>c['margen_dias_feriado']).all())
+        cabecera='fecha,dia,fuente,revision,alcance\n'
+        with tempfile.TemporaryDirectory() as td:
+            for fila in ['2026-12-05,no,x,2026-12-11,y\n','2026-12-12,inicio,x,2026-12-11,y\n','2026-12-12,no,,2026-12-11,y\n']:
+                f=Path(td)/'amp.csv';f.write_text(cabecera+fila)
+                with self.assertRaises(ValueError):calendario_demo(c,f)
 
     def test_m1_alterado_o_periodo_incorrecto_se_rechaza(self):
         ref=pd.DataFrame({'tramo':[0,5]})

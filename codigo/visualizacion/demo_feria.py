@@ -10,19 +10,50 @@ from piloto_12h import referencia, celdas_referencia
 from modelo_piloto import cargar
 
 
-def verificar_comparacion(carpeta):
+def verificar_comparacion(carpeta,omitidos=None):
+    """Comprobar tablas e insumos. Con `omitidos` (lista) solo se admite la ausencia
+    de artefactos joblib excluidos de Git; se anotan y nunca se acepta un hash distinto."""
     a=json.loads((carpeta/'auditoria.json').read_text())
     for f,h in a['salidas_sha256'].items():
         if sha256(carpeta/f)!=h:
             raise ValueError('Una tabla histórica fue alterada: '+f)
     for f,h in a['fuentes_sha256'].items():
+        if (omitidos is not None and not Path(f).exists()
+                and Path(f).suffix=='.joblib' and 'artefactos' in Path(f).parts):
+            omitidos.append(f);continue
         if sha256(f)!=h:
             raise ValueError('Un insumo histórico cambió: '+f)
     return a
 
 
-def construir(comparacion,salida):
-    a=verificar_comparacion(comparacion)
+AMPLIACION=Path('config/calendario_piloto_ampliacion.csv')
+
+
+def calendario_demo(config,ampliacion=AMPLIACION):
+    """Calendario auditado más días ordinarios revisados después, solo para la demo.
+
+    El calendario original conserva su hash de auditoría de fuentes. La ampliación
+    solo admite días ordinarios nuevos; la página vuelve a bloquear en vivo los días
+    cercanos a feriados consultados en Nager.
+    """
+    cal=pd.read_csv(config['calendario'],keep_default_na=False)
+    if cal.fecha.duplicated().any() or not cal.dia.isin(['no','inicio','intermedio','final']).all():
+        raise ValueError('Calendario del piloto inválido')
+    if not ampliacion.exists():return cal
+    extra=pd.read_csv(ampliacion,keep_default_na=False)
+    if (not {'fecha','dia','fuente','revision','alcance'}.issubset(extra.columns)
+            or extra.fecha.duplicated().any() or not extra.dia.eq('no').all()
+            or extra.fecha.isin(cal.fecha).any() or (extra[['fuente','revision']]=='').any().any()):
+        raise ValueError('Ampliación del calendario inválida')
+    fechas=pd.to_datetime(extra.fecha,format='%Y-%m-%d')
+    if fechas.min()<=pd.to_datetime(cal.fecha).max() or not fechas.is_monotonic_increasing:
+        raise ValueError('La ampliación debe continuar el calendario en orden')
+    return pd.concat([cal,extra],ignore_index=True)
+
+
+def construir(comparacion,salida,omitir_artefactos_ausentes=False):
+    omitidos=[] if omitir_artefactos_ausentes else None
+    a=verificar_comparacion(comparacion,omitidos)
     t=pd.read_csv(comparacion/'caso_historico.csv')
     historico=dict(nombre='Histórico · 12 julio 2024',tipo='historico',
                    inicio=a['caso_inicio_local'],fin=a['caso_fin_local'],emision=None,
@@ -39,9 +70,7 @@ def construir(comparacion,salida):
     ref=ref[['tramo','lat','lon']].copy()
     ref['celda']=indices
     ref['tasa_m1']=m1.tasa_hora.to_numpy()
-    cal=pd.read_csv(config['calendario'],keep_default_na=False)
-    if cal.fecha.duplicated().any() or not cal.dia.isin(['no','inicio','intermedio','final']).all():
-        raise ValueError('Calendario del piloto inválido')
+    cal=calendario_demo(config)
     # Perfil exclusivo de la vista nueva. No reescribe config ni emisiones previas.
     # IFS 0.25 devolvió lluvia negativa en la consulta del 01/12; se conserva esa
     # captura local y se sigue rechazando cualquier valor negativo o faltante.
@@ -53,7 +82,7 @@ def construir(comparacion,salida):
     js=Path(__file__).with_name('piloto_vivo.js')
     ui=Path(__file__).with_name('piloto_vivo_ui.js')
     for f in [Path('config/piloto_12h.json'),Path(config['artefacto_portable']),
-              Path(config['referencia']),Path(config['calendario']),
+              Path(config['referencia']),Path(config['calendario']),*([AMPLIACION] if AMPLIACION.exists() else []),
               comparacion/'m1_reajustado2020_2024.csv',js,ui]:
         clave=str(f.relative_to(Path.cwd())) if f.is_absolute() else str(f)
         fuentes[clave]=sha256(f)
@@ -67,6 +96,9 @@ def construir(comparacion,salida):
     auditoria=dict(fuentes_sha256=fuentes,creacion_utc=payload['creacion_utc'],
                    codigo_sha256=sha256(__file__),modo='HTML autocontenido; consulta Open-Meteo y Nager en modo actual; caso histórico sin red',
                    salidas_sha256={'index.html':sha256(salida/'index.html')})
+    if omitidos:
+        auditoria['insumos_no_verificados']=dict(archivos=omitidos,
+            motivo='Artefacto excluido de Git ausente en el entorno; las tablas históricas sí se verificaron por SHA256. Regenerar sin la opción donde exista el artefacto.')
     (salida/'auditoria.json').write_text(json.dumps(auditoria,ensure_ascii=False,indent=2)+'\n')
     print('Piloto actual y archivo:',salida/'index.html')
 
@@ -87,7 +119,7 @@ main{max-width:1328px;margin:auto;padding:24px}.controls,.card,.notice{backgroun
 .live-row{display:flex;flex-wrap:wrap;gap:18px;align-items:end}.live-row input[type=date]{width:auto;font:inherit;padding:10px;border:1px solid #aab2c5;border-radius:7px;background:white}
 .live-row select{min-width:220px}.live-status{padding:12px 0;color:#27625c;min-height:48px}.live-status.error{color:#934517}
 button.secondary{background:white;border:1px solid #c4b5fd;color:#4c1d95}button:disabled{opacity:.55;cursor:wait}[hidden]{display:none!important}
-.notice.live{border-left-color:#087f8c;background:#eefbf8}input[type=range]{width:200px}svg.maps{min-height:230px}
+.notice.live{border-left-color:#087f8c;background:#eefbf8}.notice.respaldo{border-left-color:#b45309;background:#fff7ed}input[type=range]{width:200px}svg.maps{min-height:230px}
 @media(max-width:750px){.live-row>*{flex:1 1 100%}.live-row select,.live-row input[type=date]{width:100%}.controls{align-items:stretch}.legend{flex-wrap:wrap}.stats{gap:20px}}
 </style></head><body>
 <header><div class="eyebrow">Grupo 3 · Feria de proyectos · Caso validado: Ruta 5 Sur</div>
@@ -125,9 +157,11 @@ $('trazabilidad').textContent='Generado: '+DATA.creacion_utc+' · Auditorías: '
 function caso(){return $('modo').value==='actual'?actual:DATA.casos[Number($('modo').value)]}function orden(c,n){return [...c.tramos].sort((a,b)=>b['esperados_'+n]-a['esperados_'+n]||a.tramo-b.tramo)}
 function mapa(c,n,top){let select=new Set(top.map(r=>r.tramo)),lat=c.tramos.map(r=>r.lat),lon=c.tramos.map(r=>r.lon),lo=Math.min(...lon),hi=Math.max(...lon),bottom=Math.min(...lat),upper=Math.max(...lat),x=r=>35+530*(r.lon-lo)/(hi-lo||1),y=r=>200-175*(r.lat-bottom)/(upper-bottom||1);let pts=[...c.tramos].sort((a,b)=>a.tramo-b.tramo);$('mapa-'+n).innerHTML=`<text x="20" y="18">Referencia espacial aproximada de los 255 tramos</text><polyline points="${pts.map(r=>`${x(r)},${y(r)}`).join(' ')}" fill="none" stroke="#dce1ed" stroke-width="2"/>`+pts.map(r=>`<circle cx="${x(r)}" cy="${y(r)}" r="${select.has(r.tramo)?4:2}" fill="${select.has(r.tramo)?'#6d28d9':'#c3c9d9'}"><title>Km ${r.tramo}–${r.tramo+5}: ${fmt(r['esperados_'+n],3)} esperados</title></circle>`).join('')}
 function porHora(c){let hs=c.horas,series=[['esperados_m1','#087f8c'],['esperados_poisson','#6d28d9']];if(c.tipo==='historico')series.push(['observados','#182039']);let max=Math.max(.1,...series.flatMap(([k])=>hs.map(r=>r[k]))),x=i=>55+i*880/(hs.length-1),y=v=>190-155*v/max;let s='<line x1="55" y1="190" x2="950" y2="190" stroke="#c3c9d9"/><text x="12" y="28">Conteos</text>';for(let f of [0,.5,1])s+=`<text x="8" y="${y(max*f)+4}">${fmt(max*f,1)}</text>`;for(let [key,color]of series){s+=`<polyline fill="none" stroke="${color}" stroke-width="3" points="${hs.map((r,i)=>`${x(i)},${y(r[key])}`).join(' ')}"/>`+hs.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[key])}" r="4" fill="${color}"><title>${key}: ${fmt(r[key],3)}</title></circle>`).join('')}hs.forEach((r,i)=>{if(i%2===0)s+=`<text x="${x(i)-20}" y="218">${new Date(r.inicio_local).toLocaleTimeString('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit'})}</text>`});$('horas').innerHTML=s}
-function render(){let c=caso(),n=Number($('capacidad').value);$('exportar').disabled=!c;$('descargar-emision').disabled=!c||c.tipo!=='vivo';
-if(!c){$('aviso').textContent='PRONÓSTICO ACTUAL · Se mostrará al disponer de lluvia y calendario válidos.';$('ventana').textContent='Selecciona una ventana futura';$('meta').textContent='';$('fuente').textContent='Puedes explorar el caso histórico desde el selector superior.';for(let m of ['m1','poisson'])for(let k of ['stats-','tabla-','mapa-'])$(k+m).innerHTML='';$('horas').innerHTML='';return;}
+function render(){let c=caso(),n=Number($('capacidad').value),respaldo=!c;$('exportar').disabled=!c;$('descargar-emision').disabled=!c||c.tipo!=='vivo';
+// Sin pronóstico válido no se inventa uno: se muestra el caso histórico, rotulado como tal.
+if(respaldo)c=DATA.casos[0];
 let historico=c.tipo==='historico';$('aviso').className='notice'+(c.tipo==='vivo'?' live':'');$('n').textContent=n;$('porcentaje').textContent=fmt(100*n/c.tramos.length)+' % de '+c.tramos.length+' tramos';$('ventana').textContent=fecha(c.inicio)+' → '+fecha(c.fin);$('meta').textContent='Ajuste: '+c.ajuste+' · '+c.clima+(c.emision?' · Emisión UTC: '+c.emision:'');$('fuente').textContent=c.fuente;$('aviso').textContent=historico?'REPRODUCCIÓN HISTÓRICA · Mismo ejemplo de la presentación. Permite contrastar predicciones con observados; una ventana aislada no acredita desempeño general.':'PRONÓSTICO ACTUALIZADO · Ventana futura de 12 horas · Estimación experimental sin evaluación observada.';
+if(respaldo){$('aviso').className='notice respaldo';$('aviso').textContent='PRONÓSTICO ACTUAL NO DISPONIBLE · El motivo aparece en el estado de la consulta. Mientras tanto se muestra el caso «'+c.nombre+'»; no corresponde a hoy.';}
 for(let model of ['m1','poisson']){let top=orden(c,model).slice(0,n),total=c.tramos.reduce((s,r)=>s+r['esperados_'+model],0),obs=historico?c.tramos.reduce((s,r)=>s+r.observados,0):null,dentro=historico?top.reduce((s,r)=>s+r.observados,0):null;$('stats-'+model).innerHTML=`<div><div class="big">${fmt(total)}</div><div class="small">Siniestros esperados · toda la ruta</div></div><div><div class="big">${historico?dentro+' / '+obs:top.length}</div><div class="small">${historico?'Observados en tramos priorizados':'Tramos priorizados en esta ventana'}</div></div>`;$('tabla-'+model).innerHTML='<table><thead><tr><th>Prioridad</th><th>Tramo (km)</th><th>Esperados 12 h</th>'+(c.tipo==='vivo'?'<th>Lluvia 12 h (mm)</th>':'')+(historico?'<th>Observados</th>':'')+'</tr></thead><tbody>'+top.map((r,i)=>`<tr><td>${i+1}</td><td>${r.tramo}–${r.tramo+5}</td><td>${fmt(r['esperados_'+model],3)}</td>${c.tipo==='vivo'?'<td>'+fmt(r.lluvia_mm,2)+'</td>':''}${historico?'<td>'+r.observados+'</td>':''}</tr>`).join('')+'</tbody></table>';mapa(c,model,top)}porHora(c)}
 $('modo').addEventListener('change',render);$('capacidad').addEventListener('input',render);$('reiniciar').onclick=()=>{$('capacidad').value=12;render()};$('exportar').onclick=()=>{let c=caso();if(!c)return;let n=Number($('capacidad').value),rows=['modo,inicio,fin,modelo,prioridad,tramo_km,esperados_12h'];for(let m of ['m1','poisson'])orden(c,m).slice(0,n).forEach((r,i)=>rows.push([c.tipo,c.inicio,c.fin,m,i+1,r.tramo,r['esperados_'+m]].join(',')));let url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='prioridades_'+c.tipo+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
 function descargarArchivo(texto,nombre,tipo){const u=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
@@ -139,7 +173,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--comparacion',type=Path,default=Path('resultados/feria/comparacion'))
     p.add_argument('--salida',type=Path,default=Path('resultados/feria/demo'))
-    a=p.parse_args();construir(a.comparacion,a.salida)
+    p.add_argument('--omitir-artefactos-ausentes',action='store_true',
+                   help='Admitir solo la ausencia local de artefactos joblib excluidos de Git y anotarla en la auditoría')
+    a=p.parse_args();construir(a.comparacion,a.salida,a.omitir_artefactos_ausentes)
 
 
 if __name__=='__main__':main()

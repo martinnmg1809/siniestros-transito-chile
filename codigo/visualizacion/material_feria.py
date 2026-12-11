@@ -64,8 +64,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--salida',type=Path,default=RUTA/'material_maximo')
     p.add_argument('--actualizar',action='store_true',help='Actualizar solo un material previo con manifiesto intacto')
+    p.add_argument('--solo-demo',action='store_true',
+                   help='Reemplazar solo la copia de la demo en un material intacto, sin redibujar figuras')
     a=p.parse_args()
-    comp=RUTA/'comparacion';verificar_comparacion(comp)
+    comp=RUTA/'comparacion'
+    if a.solo_demo:
+        from verificar_feria import manifiesto
+        manifiesto(a.salida)
+        empaquetar(a.salida,comp)
+        return
+    verificar_comparacion(comp)
     regular=json.loads((RUTA/'regularizacion/auditoria.json').read_text())
     for f,h in regular['salidas_sha256'].items():
         if sha256(RUTA/'regularizacion'/f)!=h:raise ValueError('Curva alterada: '+f)
@@ -259,20 +267,29 @@ Martín mejorará el diseño de la demo desde `codigo/visualizacion/demo_feria.p
 conservando datos, fechas y conclusiones sobre los observados no disponibles.
 El diseño del póster, logo y archivos de envío quedan a cargo de Máximo.
 ''')
-    demo=a.salida/'demo';demo.mkdir(exist_ok=a.actualizar)
+    empaquetar(a.salida,comp,a.actualizar)
+
+
+def empaquetar(salida,comp,actualizar=True):
+    """Copiar la demo vigente y rehacer manifiesto, auditoría y ZIP del material."""
+    # La demo ya verificó sus tablas; aquí se exige que su auditoría concilie con el HTML.
+    da=json.loads((RUTA/'demo/auditoria.json').read_text())
+    if sha256(RUTA/'demo/index.html')!=da['salidas_sha256']['index.html']:
+        raise ValueError('La demo no concilia con su auditoría')
+    demo=salida/'demo';demo.mkdir(exist_ok=actualizar)
     shutil.copy2(RUTA/'demo/index.html',demo/'index.html')
-    archivos=sorted(f for f in a.salida.rglob('*') if f.is_file() and f.name not in ['manifiesto.csv','auditoria.json'])
-    pd.DataFrame([dict(archivo=str(f.relative_to(a.salida)),sha256=sha256(f)) for f in archivos]).to_csv(a.salida/'manifiesto.csv',index=False)
+    archivos=sorted(f for f in salida.rglob('*') if f.is_file() and f.name not in ['manifiesto.csv','auditoria.json'])
+    pd.DataFrame([dict(archivo=str(f.relative_to(salida)),sha256=sha256(f)) for f in archivos]).to_csv(salida/'manifiesto.csv',index=False)
     audit=dict(creacion_utc=pd.Timestamp.now(tz='UTC').isoformat(),codigo_sha256=sha256(__file__),
                fuentes_sha256={str(f):sha256(f) for f in [comp/'auditoria.json',RUTA/'regularizacion/auditoria.json',RUTA/'demo/auditoria.json',Path('resultados/modelos/metricas.csv'),Path('resultados/modelos/bootstrap.csv')]},
-               manifiesto_sha256=sha256(a.salida/'manifiesto.csv'),
+               manifiesto_sha256=sha256(salida/'manifiesto.csv'),
                estado='Material técnico preparado; no acredita carga digital, impresión ni ensayo del equipo')
-    (a.salida/'auditoria.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+    (salida/'auditoria.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
     paquete=RUTA/'paquete_maximo.zip'
     with zipfile.ZipFile(paquete,'w',zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(a.salida.rglob('*')):
-            if f.is_file():z.write(f,str(f.relative_to(a.salida)))
-    print('Material:',a.salida,'; paquete:',paquete)
+        for f in sorted(salida.rglob('*')):
+            if f.is_file():z.write(f,str(f.relative_to(salida)))
+    print('Material:',salida,'; paquete:',paquete)
 
 
 if __name__=='__main__':main()
